@@ -4,8 +4,7 @@
 \geometry{letterpaper}                   % ... or a4paper or a5paper or ... 
 %\geometry{landscape}                % Activate for for rotated page geometry
 %\usepackage[parfill]{parskip}    % Activate to begin paragraphs with an empty line rather than an indent
-\usepackage{tabularx}
-\usepackage{ltablex}
+\usepackage{xltabular}
 \usepackage{hyperref}
 \usepackage[backend=biber,style=numeric-comp,sorting=none,giveninits=true,maxnames=20]{biblatex}
 \def\R2Lurl#1#2{\mbox{\href{#1}{\tt #2}}} 
@@ -19,7 +18,6 @@
 \headsep = 0.0 in
 \baselineskip = 0.0in
 
-\keepXColumns
 \AtEveryCitekey{\ifentrytype{article}{\clearfield{url}\clearfield{issn}\clearfield{review}\clearfield{series}\clearfield{eprint}}{}}
 \AtEveryCitekey{\ifentrytype{misc}{\clearfield{url}\clearfield{issn}\clearfield{review}\clearfield{series}\clearfield{eprint}}{}}
 \renewbibmacro{in:}{}
@@ -33,36 +31,36 @@
 \addbibresource{../../Scholarship/scholarship.bib}
 
 \begin{document}
-\begin{tabularx}{\textwidth}{@{\hspace{0pt}}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\raggedleft\arraybackslash}X}
+\begin{xltabular}{\textwidth}{@{\hspace{0pt}}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\raggedleft\arraybackslash}X}
 \tiny Effective \today & \tiny NSF BIOGRAPHICAL SKETCH &\tiny OMB-3145-0058
-\end{tabularx}
+\end{xltabular}
 \vspace{-0.8\baselineskip}
-\begin{tabularx}{\linewidth}{@{\hspace{0pt}}X}
+\begin{xltabular}{\linewidth}{@{\hspace{0pt}}X}
 {\bf \underline{IDENTIFYING INFORMATION}:} \\ \hline
 NAME: Crabby, Patty \\ \hline
 POSITION TITLE: Professor \\ \hline
 \underline{PRIMARY ORGANIZATION AND LOCATION}: Somewhere University, Cityville, NY, United States \\ \hline
-\end{tabularx}
+\end{xltabular}
 \vspace{-0.8\baselineskip}
 \noindent
 {\bf \underline{Professional Preparation}:}
 \vspace{-0.8\baselineskip}
-\begin{tabularx}{\linewidth}{Y|P{0.165\linewidth}|c|P{0.213\linewidth}} \hline
+\begin{xltabular}{\linewidth}{Y|P{0.165\linewidth}|c|P{0.213\linewidth}} \hline
 \tiny
 ORGANIZATION AND LOCATION &  \tiny   \centerline{DEGREE} \centerline{(if applicable)}  & \tiny RECEIPT DATE        &  \tiny FIELD OF STUDY          \\ \hline
 MyLast University, Boron, CA, United States & Postdoctoral Fellow &  1998 - 2000 & Two-Phase Flow \\
 MySecond University, Princeton, NJ United States & PhD & 1992 - 1998 & lasers and stuff  \\
 MyFirst University, UTown, IN, United States & BS & 05/1991 & Mechanical Engineering \\
-\end{tabularx}
+\end{xltabular}
 
 \noindent
 {\bf \underline{Appointments and Positions}}
 \vspace{-0.8\baselineskip}
-\begin{tabularx}{\linewidth}{@{\hspace{0pt}}lX}
+\begin{xltabular}{\linewidth}{@{\hspace{0pt}}lX}
 2000 - present & Professor, ATinyGreat University, Mechanical and Aeronautical Engineering, CO, United States \\
 2018 - present & Chair, Smith, Mechanical and Aeronautical Engineering, Potsdam, NY, United States \\
 1991 - 1992 & Design Engineer, Trinkets Co., Laramie, WY, United States 
-\end{tabularx}
+\end{xltabular}
 
 \noindent
 {\bf \underline{Products}} \\

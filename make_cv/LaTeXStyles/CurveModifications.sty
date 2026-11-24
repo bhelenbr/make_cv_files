@@ -52,10 +52,11 @@
 \newcounter{BookmarkCounter}
 \renewcommand*{\theBookmarkCounter}{\the\value{BookmarkCounter}}
 
-% Row counter for tabularx enrvironment
+% Row counter for tabularx/xltabular environments
 \newcounter{rowcnt}
 \newcommand\rownum{\ifnumequal{\value{rowcnt}}{0}{}{\circlesmall{\therowcnt}}\stepcounter{rowcnt}}
 \AtEndEnvironment{tabularx}{\setcounter{rowcnt}{0}}
+\AtEndEnvironment{xltabular}{\setcounter{rowcnt}{0}}
 
 % Implement the rubric style font & spacing
 \headerscale{1}

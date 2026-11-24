@@ -2,8 +2,6 @@
 
 \usepackage[tiny]{titlesec}
 
-% Make sure tables always span the page width
-\keepXColumns
 % Remove annoying line space before table
 \setlength\LTpre{0.25\baselineskip}
 
@@ -13,6 +11,7 @@
 \newcounter{rowcnt}
 \newcommand\rownum{\ifnumequal{\value{rowcnt}}{0}{}{\therowcnt.}\stepcounter{rowcnt}}
 \AtEndEnvironment{tabularx}{\setcounter{rowcnt}{0}}
+\AtEndEnvironment{xltabular}{\setcounter{rowcnt}{0}}
 
 % Allow text to be rough at the bottom for better page splits
 \raggedbottom

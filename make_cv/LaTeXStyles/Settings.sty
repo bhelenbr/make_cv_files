@@ -1,7 +1,15 @@
 \RequirePackage{silence}
 \WarningsOff[longtable]
 \WarningsOff[array]
-\RequirePackage{ltablex} % longtable/tabularx
+\RequirePackage{xltabular} % xltabular = multi-page tabularx (longtable + tabularx)
+% tabularx sizes X columns by typesetting the whole table in trial passes as a
+% vertically centered tabular.  Recent LaTeX kernels center it with \vcenter@text,
+% which computes height+depth with \dimexpr and overflows ("Dimension too large")
+% once a table is taller than about 575cm (~25 pages).  Only the width of the trial
+% box is used, so top-align the trial boxes instead.
+\RequirePackage{etoolbox}
+\patchcmd{\TX@trial}{\let\TX@vwarn\@empty}{\let\TX@vwarn\@empty\let\vcenter@text\vtop}{}%
+  {\PackageWarningNoLine{Settings}{Could not patch tabularx trial for very long tables}}
 \RequirePackage{varwidth} % for minipage with variable width
 \RequirePackage[nohead,nofoot,hmargin=2.25cm,vmargin=2cm]{geometry}
 %\RequirePackage{babel} % for managing multiple language formats
