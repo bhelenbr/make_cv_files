@@ -1,0 +1,215 @@
+% CAPTE.sty -- style for the CAPTE "Curriculum Vitae (Required Form)" (November 2024)
+% Plain formatting: bold "Heading:" lines, no swish lines, markers or circled numbers.
+% Load after Settings, UnicodeConversion, CurveModifications, BibModifications, BooleanDefinitions.
+\RequirePackage{CurveModifications}
+
+%%%%%%%%%% PLAIN CURVE FORMATTING %%%%%%%%%%
+\prefix{}  % eliminate prefix marker
+\renewcommand{\tablehead}{\endfirsthead} % eliminate table continuation headers
+\renewcommand{\tablecontinue}[1]{}
+\renewcommand{\conthead}[1]{}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}  % align rubric tables with the other headings
+\setlength{\LTright}{\fill}
+\renewcommand{\rownum}{\ifnumequal{\value{rowcnt}}{0}{}{\therowcnt.}\stepcounter{rowcnt}}
+\renewcommand{\labelitemi}{\textbullet}
+\rubricfont{\large\bfseries}
+\subrubricfont{\bfseries\itshape}
+\setlength{\subrubricbeforespace}{8pt}
+\keyalignment{l}
+
+% A little space between entries (CurVe ends each \entry* with \\ when the next one starts)
+\newlength{\capteentryskip}
+\setlength{\capteentryskip}{0.6ex}
+\renewcommand\@sentry[1][]{%
+  \gdef\@nextentry{\\[\capteentryskip]\par}\@key{#1}%
+  \egroup% end of \noalign opened in \entry.
+  \@@key&\@prefix&}
+
+% Rubric heading is "Heading:" in bold
+\def\@@rubrichead#1{{\@rubricfont #1:}\vspace\rubricspace}
+
+% Rubric environment without continuation headers but with pdf bookmarks (same as ABET.sty)
+\renewenvironment{rubric}[1]{%
+\stepcounter{BookmarkCounter}%
+\pdfbookmark[-1]{#1}{note\theBookmarkCounter} %
+    \def\raggedright{%
+        \@rightskip\@flushglue\rightskip\@rightskip\leftskip\z@skip}%
+    \def\raggedleft{%
+        \rightskip\z@skip\leftskip\@flushglue\parfillskip\z@skip}%
+    \gdef\@beforespace{0pt}%
+    \gdef\@nextentry{}%
+    \gdef\@previouskey{}%
+    \global\let\old@newpage\newpage%
+    \global\let\old@pagebreak\pagebreak%
+    \global\let\old@nopagebreak\nopagebreak
+    \begin{longtable}{@{}kl@{~}X@{}}
+        \@rubrichead{#1}\\*[\rubricspace]
+        \endfirsthead
+        \noalign{\@rubricmark{#1}%
+            \global\let\in@newpage\newpage%
+            \global\let\in@pagebreak\pagebreak%
+            \global\let\in@nopagebreak\nopagebreak%
+            \gdef\newpage{\@nextentry\noalign{\gdef\@nextentry{}}\in@newpage}
+            \gdef\pagebreak{\@nextentry\noalign{\gdef\@nextentry{}}\in@pagebreak}
+            \gdef\nopagebreak{\@nextentry\noalign{\gdef\@nextentry{}}\in@nopagebreak}}}{%
+        \@nextentry
+    \end{longtable}\par\vspace\rubricafterspace
+    \global\let\newpage\old@newpage%
+    \global\let\pagebreak\old@pagebreak%
+    \global\let\nopagebreak\old@nopagebreak}
+
+% Sub-bibliography headings in the subrubric font, no continuation headers
+\defbibheading{capte}{%
+  \needspace{4\baselineskip}%
+  \stepcounter{BookmarkCounter}%
+  \pdfbookmark[0]{#1}{note\theBookmarkCounter}%
+  \vskip\subrubricspace{\@subrubricfont #1}\par\vskip0.5ex}
+
+%%%%%%%%%% BIBLIOGRAPHY %%%%%%%%%%
+% Remove the circled numbers that CurveModifications puts in front of every entry,
+% then restore the url clearing from BibModifications
+\let\blx@hook@bibitem\@empty
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\setlength{\biblabelsep}{0.5em}
+\setlength{\bibhang}{2em}
+\setlength{\bibitemsep}{1ex}
+\DeclareNameAlias{sortname}{family-given} % Doe, J., Smith, A.
+\DeclareFieldFormat{extradate}{} % no 2024a, 2024b
+% Plain doi/url without the link icon from CurveModifications
+\DeclareFieldFormat{doi}{\mkbibacro{DOI}\addcolon\space\ifhyperref{\href{https://doi.org/#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}}
+\DeclareFieldFormat{url}{\mkbibacro{URL}\addcolon\space\url{#1}}
+% Remove the "In:" from journal citations
+\renewbibmacro*{in:}{%
+  \setunit{\addperiod\space}%
+  \ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
+
+%%%%%%%%%% HEADER %%%%%%%%%%
+% Set in ContactInfo.capte.tex:  \captename{Name, credentials}  \capteinstitution{Institution}
+\newcommand{\captename}[1]{\def\@captename{#1}}
+\newcommand{\capteinstitution}[1]{\def\@capteinstitution{#1}}
+\captename{Name}
+\capteinstitution{Name of Institution}
+\newcommand{\makecapteheader}{%
+  \begin{center}
+  {\Large\bfseries CURRICULUM VITAE}\par\vspace{1.5ex}
+  {\large\bfseries\@captename}\par\vspace{0.5ex}
+  \@capteinstitution
+  \end{center}
+  \vspace{1ex}}
+
+% Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
+\renewcommand{\makerubrichead}[1]{%
+\stepcounter{BookmarkCounter}%
+\pdfbookmark[-1]{#1}{note\theBookmarkCounter}%
+\needspace{8\baselineskip}%
+\par\vskip\baselineskip\noindent{\@rubricfont #1:}\par\vspace{0.5ex}}
+
+%%%%%%%%%% FILTERED RUBRICS %%%%%%%%%%
+% make_cv writes Service.tex and ProfDevelopment.tex as a single rubric with one
+% \subrubric per value of the "Type" column.  CAPTE wants these split into separate
+% sections, so these commands re-read the generated file line by line and keep
+% only the entries of the requested types.
+%
+% \capterubric[<Type>=<Label>, <Type>=<Label>, ...]{<file>}{<heading>}
+%    Prints a rubric titled <heading> holding the entries of the listed types, in the
+%    order listed.  Each type with a non-empty <Label> gets a subheading <Label>;
+%    a bare <Type> (no "=") gets no subheading.  Nothing is printed if no entries match.
+% \capterubric{<file>}{<heading>}
+%    Prints every entry in the file under <heading>, without subheadings.
+\ExplSyntaxOn
+\ior_new:N \g__capte_ior
+\tl_new:N \l__capte_type_tl
+\tl_new:N \l__capte_out_tl
+\tl_new:N \l__capte_all_tl
+\seq_new:N \l__capte_types_seq
+\seq_new:N \l__capte_pair_seq
+\bool_new:N \l__capte_any_bool
+\cs_new:Npn \__capte_subrubric_arg:w \subrubric #1 #2 \q_stop { #1 }
+\cs_new:Npn \__capte_entries:n #1 { l__capte_entries_ #1 _tl }
+
+\cs_new_protected:Npn \__capte_read:n #1
+  {
+    \seq_map_inline:Nn \l__capte_types_seq
+      { \tl_clear:c { \__capte_entries:n {##1} } }
+    \seq_clear:N \l__capte_types_seq
+    \tl_clear:N \l__capte_all_tl
+    \tl_clear:N \l__capte_type_tl
+    \ior_open:Nn \g__capte_ior {#1}
+    \ior_map_inline:Nn \g__capte_ior
+      {
+        \tl_if_head_eq_meaning:nNTF {##1} \subrubric
+          {
+            \tl_set:Nx \l__capte_type_tl
+              { \tl_trim_spaces:o { \__capte_subrubric_arg:w ##1 \q_stop } }
+            \tl_if_exist:cF { \__capte_entries:n { \l__capte_type_tl } }
+              { \tl_new:c { \__capte_entries:n { \l__capte_type_tl } } }
+            \seq_put_right:NV \l__capte_types_seq \l__capte_type_tl
+          }
+          {
+            \tl_if_head_eq_meaning:nNT {##1} \entry
+              {
+                \tl_put_right:Nn \l__capte_all_tl {##1}
+                \tl_if_empty:NF \l__capte_type_tl
+                  { \tl_put_right:cn { \__capte_entries:n { \l__capte_type_tl } } {##1} }
+              }
+          }
+      }
+    \ior_close:N \g__capte_ior
+  }
+
+\NewDocumentCommand \capterubric { o m m }
+  {
+    \file_if_exist:nT {#2.tex}
+      {
+        \__capte_read:n {#2.tex}
+        \IfNoValueTF {#1}
+          {
+            \tl_if_empty:NF \l__capte_all_tl
+              { \__capte_print:nV {#3} \l__capte_all_tl }
+          }
+          {
+            \tl_clear:N \l__capte_out_tl
+            \clist_map_inline:nn {#1}
+              {
+                \seq_set_split:Nnn \l__capte_pair_seq { = } {##1}
+                \tl_set:Nx \l__capte_type_tl { \seq_item:Nn \l__capte_pair_seq {1} }
+                \tl_if_exist:cT { \__capte_entries:n { \l__capte_type_tl } }
+                  {
+                    \tl_if_empty:cF { \__capte_entries:n { \l__capte_type_tl } }
+                      {
+                        \int_compare:nNnT { \seq_count:N \l__capte_pair_seq } > { 1 }
+                          {
+                            \tl_set:Nx \l__capte_type_tl { \seq_item:Nn \l__capte_pair_seq {2} }
+                            \tl_if_empty:NF \l__capte_type_tl
+                              {
+                                \tl_put_right:Nx \l__capte_out_tl
+                                  { \exp_not:N \subrubric { \exp_not:V \l__capte_type_tl } }
+                              }
+                            \tl_set:Nx \l__capte_type_tl { \seq_item:Nn \l__capte_pair_seq {1} }
+                          }
+                        \tl_put_right:Nv \l__capte_out_tl { \__capte_entries:n { \l__capte_type_tl } }
+                      }
+                  }
+              }
+            \tl_if_empty:NF \l__capte_out_tl
+              { \__capte_print:nV {#3} \l__capte_out_tl }
+          }
+      }
+  }
+% curve's rubric environment only works through \makerubric (ltxtable reads the file
+% several times to size the columns), so write the selected entries to a scratch file
+\iow_new:N \g__capte_iow
+\tl_const:Nx \c__capte_file_tl { \c_sys_jobname_str -capte.tex }
+\cs_new_protected:Npn \__capte_print:nn #1 #2
+  {
+    \exp_args:NNV \iow_open:Nn \g__capte_iow \c__capte_file_tl
+    \iow_now:Nn \g__capte_iow { \begin{rubric}{#1} }
+    \iow_now:Nn \g__capte_iow {#2}
+    \iow_now:Nn \g__capte_iow { \end{rubric} }
+    \iow_close:N \g__capte_iow
+    \makerubric { \c__capte_file_tl }
+  }
+\cs_generate_variant:Nn \__capte_print:nn { nV }
+\ExplSyntaxOff

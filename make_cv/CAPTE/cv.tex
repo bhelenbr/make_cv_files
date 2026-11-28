@@ -1,0 +1,140 @@
+\documentclass[letterpaper,11pt,english]{curve}
+%%%%%%%%%%%%%%%
+% CAPTE Curriculum Vitae (Required Form) (November 2024)
+% Commission on Accreditation in Physical Therapy Education, Required PT SSR Materials, pp. 32-33
+% https://www.capteonline.org/globalassets/capte-docs/faculty-and-program-resources/ssr-and-afc-documents/required-pt-ssr-materials.pdf
+%
+% Built on the make_cv CV template by LianTze Lim (liantze@gmail.com) and Brian Helenbrook (bhelenbr@clarkson.edu)
+% https://pypi.org/project/make-cv/
+%
+% Where each CAPTE section comes from:
+%   Name, Institution ............................ PersonalData/ContactInfo.capte.tex
+%   Education .................................... PersonalData/Education.capte.tex
+%   Licensure Information ........................ PersonalData/Licensure.capte.tex
+%   Certifications ............................... PersonalData/Certifications.capte.tex
+%   Employment and Positions Held ................ PersonalData/Employment.capte.tex
+%   Peer Reviewed Publications ................... scholarship.bib (journal, refereed, book keywords)
+%   Peer Reviewed Presentations .................. scholarship.bib (conference, invited keywords)
+%   Funded/In Review Grant Activity .............. grants file (and proposals file if proposals = true in make_cv.cfg)
+%   Current/Active Research Activity ............. PersonalData/Research.capte.tex
+%   Membership in Organizations .................. PersonalData/Memberships.capte.tex
+%   Consultative and Advisory Positions Held ..... service data, Type = Professional
+%   Community Service ............................ service data, Type = Community
+%   Services to the University/College/School .... service data, Type = University, School, Department
+%   Honors and Awards ............................ personal awards data
+%   Continuing Education Attended ................ professional development data (last 5 years, see make_cv.cfg)
+%   Current Teaching Responsibilities ............ PersonalData/Teaching.capte.tex if it exists, otherwise
+%                                                  teaching data (last year, see make_cv.cfg)
+%%%%%%%%%%%%%%%
+
+% Author-year citations with author lists as Doe, J., Smith, A., most recent first
+\usepackage[style=authoryear,sorting=ydnt,maxbibnames=20,giveninits=true,uniquename=init,dashed=false,eprint=false,isbn=false]{biblatex}
+
+% Add bib file to make bibliography information
+\addbibresource{../../Scholarship/scholarship.bib}
+
+% Style Modifications and Command Definitons
+\makeatletter
+\def\input@path{{../LaTeXStyles/}}
+\makeatother
+
+\usepackage{Settings}
+\usepackage{UnicodeConversion}
+\usepackage{CurveModifications}
+\usepackage{BibModifications}
+\usepackage{BooleanDefinitions}
+\usepackage{CAPTE}
+
+\input{\biodir/ContactInfo.capte.tex}
+
+\begin{document}
+% Turn on logging
+\scrollmode
+
+\makecapteheader
+
+\makerubric{\biodir/Education.capte}
+
+\IfFileExists{\biodir/Licensure.capte.tex}{
+\makerubric{\biodir/Licensure.capte}
+}{}
+
+\IfFileExists{\biodir/Certifications.capte.tex}{
+\makerubric{\biodir/Certifications.capte}
+}{}
+
+\makerubric{\biodir/Employment.capte}
+
+\nocite{*}
+
+\makerubrichead{Peer Reviewed Publications}
+
+\ifthenelse{\boolean{journal}}{
+\printbibliography[heading=capte,title={Journal Articles},keyword=journal]
+}{}
+
+\ifthenelse{\boolean{refereed}}{
+\printbibliography[heading=capte,title={Refereed Conference Papers},keyword=refereed]
+}{}
+
+\ifthenelse{\boolean{book}}{
+\printbibliography[heading=capte,title={Books \& Book Chapters},keyword=book]
+}{}
+
+\makerubrichead{Peer Reviewed Scientific and Professional Presentations}
+
+\ifthenelse{\boolean{conference}}{
+\printbibliography[heading=none,keyword=conference]
+}{}
+
+\ifthenelse{\boolean{invited}}{
+\printbibliography[heading=capte,title={Invited Presentations},keyword=invited]
+}{}
+
+\IfFileExists{\tabledir/Grants.tex}{\makerubrichead{Funded/In Review Grant Activity}}{
+\IfFileExists{\tabledir/Proposals.tex}{\makerubrichead{Funded/In Review Grant Activity}}{}}
+\includeCheck{\tabledir/Grants}{
+\input{\tabledir/Grants}
+}
+
+\includeCheck{\tabledir/Proposals}{
+{\bfseries\itshape Proposals}\par
+\input{\tabledir/Proposals}
+}
+
+\IfFileExists{\biodir/Research.capte.tex}{
+\makerubric{\biodir/Research.capte}
+}{}
+
+\IfFileExists{\biodir/Memberships.capte.tex}{
+\makerubric{\biodir/Memberships.capte}
+}{}
+
+\ifthenelse{\boolean{Service}}{
+\capterubric[Professional]{\tabledir/Service}{Consultative and Advisory Positions Held}
+
+\capterubric[Community]{\tabledir/Service}{Community Service}
+
+\capterubric[University=University-wide,School=School,Department=Department]{\tabledir/Service}{Services to the University/College/School on Committees/Councils/Commissions}
+}{}
+
+\ifthenelse{\boolean{PersonalAwards}}{
+\capterubric{\tabledir/PersonalAwards}{Honors and Awards}
+}{}
+
+\ifthenelse{\boolean{ProfDevelopment}}{
+\capterubric{\tabledir/ProfDevelopment}{Continuing Education Attended}
+}{}
+
+\IfFileExists{\biodir/Teaching.capte.tex}{
+\makerubric{\biodir/Teaching.capte}
+}{
+\includeCheck{\tabledir/Teaching}{
+\makerubrichead{Current Teaching Responsibilities in the Entry-Level Program for Academic Year of Program Review}
+\input{\tabledir/Teaching.tex}
+}
+}
+
+\IfFileExists{timestamp.tex}{\input{timestamp.tex}}
+
+\end{document}
