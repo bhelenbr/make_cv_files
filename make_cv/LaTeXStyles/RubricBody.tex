@@ -1,0 +1,7 @@
+% Wrapper used by \makerubricbody{<title>}{<file>} (defined in CurveModifications.sty).
+% make_cv writes only the body of these rubrics (\subrubric and \entry lines), so the title
+% can be set in cv.tex.  \makerubric needs a file holding the whole rubric, and this is it.
+% The body is read with TeX's primitive \@@input because LaTeX's \input fails inside the table.
+\begin{rubric}{\rubricbodytitle}
+\csname @@input\endcsname\rubricbodyfile\relax
+\end{rubric}

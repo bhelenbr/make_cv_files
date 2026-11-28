@@ -29,7 +29,7 @@
 % Rubric environment without continuation headers but with pdf bookmarks (same as ABET.sty)
 \renewenvironment{rubric}[1]{%
 \stepcounter{BookmarkCounter}%
-\pdfbookmark[-1]{\capte@title{#1}}{note\theBookmarkCounter} %
+\pdfbookmark[-1]{#1}{note\theBookmarkCounter} %
     \def\raggedright{%
         \@rightskip\@flushglue\rightskip\@rightskip\leftskip\z@skip}%
     \def\raggedleft{%
@@ -103,33 +103,48 @@
 \needspace{8\baselineskip}%
 \par\vskip\baselineskip\noindent{\@rubricfont #1:}\par\vspace{0.5ex}}
 
-%%%%%%%%%% SECTION TITLES %%%%%%%%%%
-% make_cv names its sections after the data (e.g. "Personal Awards", or the service Type
-% "Professional" when servicegroups = separate in make_cv.cfg).
-% \rubrictitle{<make_cv title>}{<CAPTE title>} prints <CAPTE title> in its place.
-\newcommand{\rubrictitle}[2]{\expandafter\def\csname capte@title@\detokenize{#1}\endcsname{#2}}
-\newcommand{\capte@title}[1]{%
-  \ifcsname capte@title@\detokenize{#1}\endcsname\csname capte@title@\detokenize{#1}\endcsname\else#1\fi}
-
-\rubrictitle{Personal Awards}{Honors and Awards}
-\rubrictitle{Professional Development}{Continuing Education Attended}
-\rubrictitle{Professional}{Consultative and Advisory Positions Held}
-\rubrictitle{Community}{Community Service}
-\rubrictitle{University}{University-wide}
-
-% \capterubricgroup{<heading>}{<file>,<file>,...}
-% Prints <heading> and then each existing rubric file under it, with the rubric titles
-% as subheadings.  Prints nothing if none of the files exist.
+%%%%%%%%%% SECTION GROUPS %%%%%%%%%%
+% Rubric heading: "Heading:" in bold, or just the subheading font inside \capterubricgroup
 \newif\ifcapte@sub
 \def\@@rubrichead#1{%
-  \ifcapte@sub{\@subrubricfont\capte@title{#1}}\else{\@rubricfont\capte@title{#1}:}\fi
+  \ifcapte@sub{\@subrubricfont #1}\else{\@rubricfont #1:}\fi
   \vspace\rubricspace}
-\newcommand{\capterubricgroup}[2]{%
-  \def\capte@any{0}%
-  \forcsvlist{\capte@check}{#2}%
-  \ifnum\capte@any=1
-    \makerubrichead{#1}%
-    \begingroup\capte@subtrue\setlength{\LTpost}{0pt}\forcsvlist{\capte@include}{#2}\endgroup\vspace{\bigskipamount}
-  \fi}
-\newcommand{\capte@check}[1]{\IfFileExists{#1.tex}{\def\capte@any{1}}{}}
-\newcommand{\capte@include}[1]{\IfFileExists{#1.tex}{\vspace{0.75ex}\makerubric{#1}}{}}
+
+% \capterubricgroup{<heading>}{<subtitle> = <file>, <subtitle> = <file>, ...}
+% Prints <heading>, then \makerubricbody{<subtitle>}{<file>} for each file that exists, with
+% <subtitle> in the subheading font.  Prints nothing if none of the files exist.
+% Files are given without .tex, as for \makerubricbody.
+\ExplSyntaxOn
+\seq_new:N \l__capte_pair_seq
+\bool_new:N \l__capte_any_bool
+\NewDocumentCommand \capterubricgroup { m m }
+  {
+    \bool_set_false:N \l__capte_any_bool
+    \clist_map_inline:nn {#2}
+      {
+        \seq_set_split:Nnn \l__capte_pair_seq { = } {##1}
+        \file_if_exist:nT { \seq_item:Nn \l__capte_pair_seq {2} .tex }
+          { \bool_set_true:N \l__capte_any_bool }
+      }
+    \bool_if:NT \l__capte_any_bool
+      {
+        \makerubrichead {#1}
+        \group_begin:
+        \capte@subtrue
+        \setlength {\LTpost} {0pt}
+        \clist_map_inline:nn {#2}
+          {
+            \seq_set_split:Nnn \l__capte_pair_seq { = } {##1}
+            \file_if_exist:nT { \seq_item:Nn \l__capte_pair_seq {2} .tex }
+              {
+                \vspace {0.75ex}
+                \exp_args:Nee \makerubricbody
+                  { \seq_item:Nn \l__capte_pair_seq {1} }
+                  { \seq_item:Nn \l__capte_pair_seq {2} }
+              }
+          }
+        \group_end:
+        \vspace {\bigskipamount}
+      }
+  }
+\ExplSyntaxOff

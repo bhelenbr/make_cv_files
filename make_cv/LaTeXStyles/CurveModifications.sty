@@ -103,6 +103,13 @@
 % in case someone wants to use the itemize environment change bullet
 \renewcommand{\labelitemi}{\tikz\draw[MarkerColour!80!black,fill=MarkerColour!80!black] (0,0) circle (0.75ex);}
 
+% \makerubricbody{<title>}{<file without .tex>}
+% Make a rubric titled <title> from a file that holds only the rubric body (\subrubric and
+% \entry lines), as make_cv writes for service, professional development and awards.
+\newcommand{\makerubricbody}[2]{%
+  \def\rubricbodytitle{#1}\def\rubricbodyfile{#2.tex}%
+  \makerubric{RubricBody}}
+
 % Command to print rubric head (original)
 \newcommand{\makerubrichead}[1]{
 \stepcounter{BookmarkCounter}%
