@@ -18,8 +18,8 @@
 %   Funded/In Review Grant Activity .............. grants file (and proposals file if proposals = true in make_cv.cfg)
 %   Current/Active Research Activity ............. PersonalData/Research.capte.tex
 %   Membership in Organizations .................. PersonalData/Memberships.capte.tex
-%   Consultative and Advisory Positions Held ..... service data, Type = Professional
-%   Community Service ............................ service data, Type = Community
+%   Consultative and Advisory Positions Held ..... service data, Type = Professional (Tables_cv/Service_Professional.tex)
+%   Community Service ............................ service data, Type = Community (Service_Community.tex)
 %   Services to the University/College/School .... service data, Type = University, School, Department
 %   Honors and Awards ............................ personal awards data
 %   Continuing Education Attended ................ professional development data (last 5 years, see make_cv.cfg)
@@ -110,21 +110,23 @@
 \makerubric{\biodir/Memberships.capte}
 }{}
 
+% Service is written one file per Type (servicegroups = separate in make_cv.cfg).
+% CAPTE section titles for each Type are set with \rubrictitle in CAPTE.sty.
 \ifthenelse{\boolean{Service}}{
-\capterubric[Professional]{\tabledir/Service}{Consultative and Advisory Positions Held}
+\IfFileExists{\tabledir/Service_Professional.tex}{\makerubric{\tabledir/Service_Professional}}{}
 
-\capterubric[Community]{\tabledir/Service}{Community Service}
+\IfFileExists{\tabledir/Service_Community.tex}{\makerubric{\tabledir/Service_Community}}{}
 
-\capterubric[University=University-wide,School=School,Department=Department]{\tabledir/Service}{Services to the University/College/School on Committees/Councils/Commissions}
+\capterubricgroup{Services to the University/College/School on Committees/Councils/Commissions}{\tabledir/Service_University,\tabledir/Service_School,\tabledir/Service_Department}
 }{}
 
-\ifthenelse{\boolean{PersonalAwards}}{
-\capterubric{\tabledir/PersonalAwards}{Honors and Awards}
-}{}
+\includeCheck{\tabledir/PersonalAwards}{
+\makerubric{\tabledir/PersonalAwards}
+}
 
-\ifthenelse{\boolean{ProfDevelopment}}{
-\capterubric{\tabledir/ProfDevelopment}{Continuing Education Attended}
-}{}
+\includeCheck{\tabledir/ProfDevelopment}{
+\makerubric{\tabledir/ProfDevelopment}
+}
 
 \IfFileExists{\biodir/Teaching.capte.tex}{
 \makerubric{\biodir/Teaching.capte}
