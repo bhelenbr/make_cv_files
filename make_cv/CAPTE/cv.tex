@@ -45,7 +45,8 @@
 \usepackage{BooleanDefinitions}
 \usepackage{CAPTE}
 
-\input{\biodir/ContactInfo.capte.tex}
+\input{ContactInfo.tex}
+
 
 \begin{document}
 % Turn on logging
@@ -53,17 +54,17 @@
 
 \makecapteheader
 
-\makerubric{\biodir/Education.capte}
+\makerubric{Education}
 
-\IfFileExists{\biodir/Licensure.capte.tex}{
-\makerubric{\biodir/Licensure.capte}
+\IfFileExists{\biodir/Licensure.tex}{
+\makerubric{\biodir/Licensure}
 }{}
 
-\IfFileExists{\biodir/Certifications.capte.tex}{
-\makerubric{\biodir/Certifications.capte}
+\IfFileExists{\biodir/Certifications.tex}{
+\makerubric{\biodir/Certifications}
 }{}
 
-\makerubric{\biodir/Employment.capte}
+\makerubric{\biodir/Employment}
 
 \nocite{*}
 
