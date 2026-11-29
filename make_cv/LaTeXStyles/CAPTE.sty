@@ -223,4 +223,4 @@
 %   Utica University Faculty Senate, Member: 2009-2025
 % Overrides the default in EntryFormats.sty.  The position (#4) is not printed because the
 % description usually already ends with it; to add it use  #2\ifblank{#4}{}{, #4}: #1
-\renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#4}{}{#4, }#2: #1}
+\renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#4}{}{#4, }#2\par #1}
