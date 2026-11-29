@@ -1,0 +1,39 @@
+% EntryFormats.sty -- layout of the entries that make_cv writes into the Tables_* files.
+%
+% make_cv writes data, not layout: each row is one macro holding the raw fields, e.g.
+%   \serviceentry{2009-2025}{Utica University Faculty Senate, Member}{University}
+% The definitions below give the standard make_cv look.  To change one, redefine it with
+% \renewcommand (or \renewenvironment) in cv.tex after the \usepackage lines, or in a format
+% style such as CAPTE.sty.  For example, to put the years after the description:
+%   \renewcommand{\serviceentry}[3]{\entry*[] #2 (#1)}
+%
+% Pandoc (FAR_docx, Web) does not read .sty files, so for pandoc make_cv still writes the
+% finished entries instead of these macros.
+\ProvidesPackage{EntryFormats}
+
+%%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
+% Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
+% #1 = years (e.g. 2002-2006,2025-2026)  #2 = description  #3 = Type column (e.g. University)
+\providecommand{\serviceentry}[3]{\entry*[#1] #2}
+\providecommand{\profdevelopmententry}[3]{\entry*[#1] #2}
+
+%%%%%%%%%% PERSONAL AWARDS %%%%%%%%%%
+% #1 = years  #2 = title  #3 = Type column (Professional, University, ...)
+\providecommand{\awardentry}[3]{\entry*[#1]#2}
+
+%%%%%%%%%% GRANTS %%%%%%%%%%
+% \grantssummary{allocated}{total}   line printed above the table
+% grantstable environment             the table; must be an xltabular (or tabularx/longtable)
+% \grantsheader                       first row of the table
+% \grantentry{sponsor}{title}{allocated}{total}{begin mm/yyyy}{end mm/yyyy}{role}
+%                                     one row, without the closing \\ (make_cv adds it)
+% Amounts arrive already formatted by make_cv (e.g. \$750, \$56k or \$1.2M).
+\providecommand{\grantssummary}[2]{Personal Allocation: #1  Total: #2}
+% (an xltabular inside another environment has to be written \xltabular ... \endxltabular;
+% the row counter is reset by hand because \AtEndEnvironment{xltabular} does not fire then)
+\@ifundefined{grantstable}{%
+  \newenvironment{grantstable}{\xltabular{\linewidth}{>{\rownum}rXllll}}%
+    {\endxltabular\ifcsname c@rowcnt\endcsname\setcounter{rowcnt}{0}\fi}}{}
+\providecommand{\grantsheader}{& Sponsor: Title & Alloc/Total & Dates  \tablehead
+\tablecontinue{Grants}}
+\providecommand{\grantentry}[7]{ & \MakeUppercase{#1}: #2 & #3/#4 & #5-#6}

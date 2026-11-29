@@ -167,3 +167,50 @@
   \sort{\field{sorttitle}\field{title}}
 }
 \ExecuteBibliographyOptions{sorting=ymdnt}
+
+%%%%%%%%%% PRESENTATION FORMAT %%%%%%%%%%
+% CAPTE lists each presentation as
+%   Authors
+%   Title (Poster/Platform Presentation)      <- note field
+%   Name of conference/organization            <- booktitle, eventtitle, organization or howpublished
+%   Location                                   <- address/location
+%   Full date                                  <- date
+% Applied to entries with the conference or invited keyword unless they are also
+% journal, refereed or book entries (those keep the publication format).
+\newbibmacro*{capte:presentation}{%
+  \renewcommand*{\finalnamedelim}{\multinamedelim}% no "and" before the last author
+  \let\abx@bibmonth\blx@imc@biblstring% full month names
+  \renewcommand*{\finentrypunct}{}% no period at the end
+  \printnames{author}%
+  \setunit{\newline}%
+  \printfield[noformat]{title}%
+  \setunit{\addspace}%
+  \printfield[parens]{note}%
+  \setunit{\newline}%
+  \iffieldundef{booktitle}
+    {\iffieldundef{eventtitle}
+      {\iflistundef{organization}
+        {\printfield[noformat]{howpublished}}
+        {\printlist{organization}}}
+      {\printfield[noformat]{eventtitle}}}
+    {\printfield[noformat]{booktitle}}%
+  \setunit{\newline}%
+  \printlist{location}%
+  \setunit{\newline}%
+  \iffieldundef{year}{}{\printtext{\mkdaterangelong{}}}%
+  \finentry}
+\newcommand*{\capte@wrapdriver}[1]{%
+  \csletcs{capte@orig@#1}{blx@bbx@#1}%
+  \DeclareBibliographyDriver{#1}{%
+    \ifboolexpr{
+      ( test {\ifkeyword{conference}} or test {\ifkeyword{invited}} )
+      and not test {\ifkeyword{journal}}
+      and not test {\ifkeyword{refereed}}
+      and not test {\ifkeyword{book}}
+    }
+      {\usebibmacro{capte:presentation}}
+      {\csuse{capte@orig@#1}}}}
+\capte@wrapdriver{inproceedings}
+\capte@wrapdriver{misc}
+\capte@wrapdriver{unpublished}
+\capte@wrapdriver{article}
