@@ -201,3 +201,19 @@
 \capte@wrapdriver{misc}
 \capte@wrapdriver{unpublished}
 \capte@wrapdriver{article}
+
+%%%%%%%%%% GRANT FORMAT %%%%%%%%%%
+% CAPTE lists each funded/in review grant as
+%   Investigators (or Role: <role> if the Principal Investigators column is empty)
+%   Title
+%   Funding source: amount
+%   Dates of funding
+% with no summary line, header row or numbering.  Overrides the defaults in EntryFormats.sty.
+\renewcommand{\grantssummary}[2]{}
+\renewenvironment{grantstable}{\xltabular{\linewidth}{@{}X@{}}}{\endxltabular}
+\renewcommand{\grantsheader}{}
+\renewcommand{\grantentry}[8]{%
+  \ifblank{#8}{\ifblank{#7}{}{Role: #7\newline}}{#8\newline}%
+  #2\newline
+  #1: #4\newline
+  #5 -- #6\vspace{\capteentryskip}}

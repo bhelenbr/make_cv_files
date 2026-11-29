@@ -25,8 +25,10 @@
 % \grantssummary{allocated}{total}   line printed above the table
 % grantstable environment             the table; must be an xltabular (or tabularx/longtable)
 % \grantsheader                       first row of the table
-% \grantentry{sponsor}{title}{allocated}{total}{begin mm/yyyy}{end mm/yyyy}{role}
+% \grantentry{sponsor}{title}{allocated}{total}{begin mm/yyyy}{end mm/yyyy}{role}{investigators}
 %                                     one row, without the closing \\ (make_cv adds it)
+%                                     (role and investigators come from the Role and Principal
+%                                     Investigators columns and are empty if the file lacks them)
 % Amounts arrive already formatted by make_cv (e.g. \$750, \$56k or \$1.2M).
 \providecommand{\grantssummary}[2]{Personal Allocation: #1  Total: #2}
 % (an xltabular inside another environment has to be written \xltabular ... \endxltabular;
@@ -36,4 +38,4 @@
     {\endxltabular\ifcsname c@rowcnt\endcsname\setcounter{rowcnt}{0}\fi}}{}
 \providecommand{\grantsheader}{& Sponsor: Title & Alloc/Total & Dates  \tablehead
 \tablecontinue{Grants}}
-\providecommand{\grantentry}[7]{ & \MakeUppercase{#1}: #2 & #3/#4 & #5-#6}
+\providecommand{\grantentry}[8]{ & \MakeUppercase{#1}: #2 & #3/#4 & #5-#6}
