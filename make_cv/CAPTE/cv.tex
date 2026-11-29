@@ -56,15 +56,15 @@
 
 \makerubric{Education}
 
-\IfFileExists{\biodir/Licensure.tex}{
-\makerubric{\biodir/Licensure}
+\IfFileExists{Licensure.tex}{
+\makerubric{Licensure}
 }{}
 
-\IfFileExists{\biodir/Certifications.tex}{
-\makerubric{\biodir/Certifications}
+\IfFileExists{Certifications.tex}{
+\makerubric{Certifications}
 }{}
 
-\makerubric{\biodir/Employment}
+\makerubric{Employment}
 
 \nocite{*}
 
@@ -103,12 +103,12 @@
 \input{\tabledir/Proposals}
 }
 
-\IfFileExists{\biodir/Research.capte.tex}{
-\makerubric{\biodir/Research.capte}
+\IfFileExists{Research.tex}{
+\makerubric{Research}
 }{}
 
-\IfFileExists{\biodir/Memberships.capte.tex}{
-\makerubric{\biodir/Memberships.capte}
+\IfFileExists{\biodir/Membershipstex}{
+\makerubric{\biodir/Memberships}
 }{}
 
 % Service is written one file per Type (servicegroups = separate in make_cv.cfg),
@@ -134,8 +134,8 @@
 \makerubricbody{Continuing Education Attended}{\tabledir/ProfDevelopment}
 }
 
-\IfFileExists{\biodir/Teaching.capte.tex}{
-\makerubric{\biodir/Teaching.capte}
+\IfFileExists{Teaching.tex}{
+\makerubric{Teaching}
 }{
 \includeCheck{\tabledir/Teaching}{
 \makerubrichead{Current Teaching Responsibilities in the Entry-Level Program for Academic Year of Program Review}
