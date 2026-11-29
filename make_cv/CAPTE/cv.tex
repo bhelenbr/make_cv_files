@@ -115,30 +115,30 @@
 % e.g. Tables_cv/Service_Professional.tex.  The section titles are set here.
 \ifthenelse{\boolean{Service}}{
 \IfFileExists{\tabledir/Service_Professional.tex}{
-\makerubricbody{Consultative and Advisory Positions Held}{\tabledir/Service_Professional}}{}
+\makerubricbody{\underline{Consultative and Advisory Positions Held}}{\tabledir/Service_Professional}}{}
 
 \IfFileExists{\tabledir/Service_Community.tex}{
-\makerubricbody{Community Service}{\tabledir/Service_Community}}{}
+\makerubricbody{\underline{Community Service}}{\tabledir/Service_Community}}{}
 
-\capterubricgroup{Services to the University/College/School on Committees/Councils/Commissions}{%
+\capterubricgroup{\underline{Services to the University/College/School on Committees/Councils/Commissions}}{%
   University-wide = \tabledir/Service_University,
   School          = \tabledir/Service_School,
   Department      = \tabledir/Service_Department}
 }{}
 
 \includeCheck{\tabledir/PersonalAwards}{
-\makerubricbody{Honors and Awards}{\tabledir/PersonalAwards}
+\makerubricbody{\underline{Honors and Awards}}{\tabledir/PersonalAwards}
 }
 
 \includeCheck{\tabledir/ProfDevelopment}{
-\makerubricbody{Continuing Education Attended}{\tabledir/ProfDevelopment}
+\makerubricbody{\underline{Continuing Education Attended}}{\tabledir/ProfDevelopment}
 }
 
 \IfFileExists{Teaching.tex}{
 \makerubric{Teaching}
 }{
 \includeCheck{\tabledir/Teaching}{
-\makerubrichead{Current Teaching Responsibilities in the Entry-Level Program for Academic Year of Program Review}
+\makerubrichead{\underline{Current Teaching Responsibilities in the Entry-Level Program for Academic Year of Program Review}}
 \input{\tabledir/Teaching.tex}
 }
 }
