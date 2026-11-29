@@ -217,3 +217,10 @@
   #2\newline
   #1: #4\newline
   #5 -- #6\vspace{\capteentryskip}}
+
+%%%%%%%%%% SERVICE FORMAT %%%%%%%%%%
+% CAPTE lists service as "Description: dates" with no date column, e.g.
+%   Utica University Faculty Senate, Member: 2009-2025
+% Overrides the default in EntryFormats.sty.  The position (#4) is not printed because the
+% description usually already ends with it; to add it use  #2\ifblank{#4}{}{, #4}: #1
+\renewcommand{\serviceentry}[4]{\entry*[]#2: #1}

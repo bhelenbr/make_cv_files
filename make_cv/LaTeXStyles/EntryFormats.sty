@@ -5,7 +5,7 @@
 % The definitions below give the standard make_cv look.  To change one, redefine it with
 % \renewcommand (or \renewenvironment) in cv.tex after the \usepackage lines, or in a format
 % style such as CAPTE.sty.  For example, to put the years after the description:
-%   \renewcommand{\serviceentry}[3]{\entry*[] #2 (#1)}
+%   \renewcommand{\serviceentry}[4]{\entry*[] #2 (#1)}
 %
 % Pandoc (FAR_docx, Web) does not read .sty files, so for pandoc make_cv still writes the
 % finished entries instead of these macros.
@@ -14,8 +14,9 @@
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
 % #1 = years (e.g. 2002-2006,2025-2026)  #2 = description  #3 = Type column (e.g. University)
-\providecommand{\serviceentry}[3]{\entry*[#1] #2}
-\providecommand{\profdevelopmententry}[3]{\entry*[#1] #2}
+% #4 = Position column (e.g. Member, or "Chair, Member" if it changed; empty if there is none)
+\providecommand{\serviceentry}[4]{\entry*[#1] #2}
+\providecommand{\profdevelopmententry}[4]{\entry*[#1] #2}
 
 %%%%%%%%%% PERSONAL AWARDS %%%%%%%%%%
 % #1 = years  #2 = title  #3 = Type column (Professional, University, ...)
