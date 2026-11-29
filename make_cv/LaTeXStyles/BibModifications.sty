@@ -62,6 +62,19 @@
 \finentry}
 \DeclareFieldFormat{citations}{\mkbibbrackets{#1}}
 
+%%%%%%%%%% SORTING %%%%%%%%%%
+% Most recent first by full date (year, then month, then day), then author and title.
+% ydnt only sorts by year, so entries within a year came out alphabetically by author.
+% Entries with no month/day sort after the dated ones of the same year.
+\DeclareSortingTemplate{ymdnt}{
+  \sort[direction=descending]{\field{sortyear}\field{year}\literal{9999}}
+  \sort[direction=descending]{\field{month}\literal{0}}
+  \sort[direction=descending]{\field{day}\literal{0}}
+  \sort{\field{sortname}\field{author}\field{editor}\literal{zzzz}}
+  \sort{\field{sorttitle}\field{title}}
+}
+\ExecuteBibliographyOptions{sorting=ymdnt}
+
 % command to label students in bibliography
 \providecommand{\us}{\textsuperscript{*}}
 \providecommand{\gs}{\textsuperscript{+}}
