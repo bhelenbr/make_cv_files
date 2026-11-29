@@ -8,14 +8,16 @@
 \renewcommand{\tablehead}{\endfirsthead} % eliminate table continuation headers
 \renewcommand{\tablecontinue}[1]{}
 \renewcommand{\conthead}[1]{}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.4}
 \setlength{\LTleft}{0pt}  % align rubric tables with the other headings
 \setlength{\LTright}{\fill}
 \renewcommand{\rownum}{\ifnumequal{\value{rowcnt}}{0}{}{\therowcnt.}\stepcounter{rowcnt}}
 \renewcommand{\labelitemi}{\textbullet}
-\rubricfont{\large\bfseries}
-\subrubricfont{\bfseries\itshape}
+\rubricfont{}
+\subrubricfont{}
 \setlength{\subrubricbeforespace}{8pt}
+\setlength{\rubricspace}{-2pt}
+
 \keyalignment{l}
 
 \usepackage{fontspec}
@@ -28,6 +30,7 @@
   \gdef\@nextentry{\\[\capteentryskip]\par}\@key{#1}%
   \egroup% end of \noalign opened in \entry.
   \@@key&\@prefix&}
+  
 
 % Rubric environment without continuation headers but with pdf bookmarks (same as ABET.sty)
 \renewenvironment{rubric}[1]{%
@@ -92,11 +95,11 @@
 \captename{Name}
 \capteinstitution{Name of Institution}
 \newcommand{\makecapteheader}{%
-  \begin{left}
+  \begin{center}
   {\Large\bfseries CURRICULUM VITAE}\par\vspace{1.5ex}
-  {\large\bfseries\@captename}\par\vspace{0.5ex}
+  \end{center}
+  {\@captename}\par%\vspace{0.5ex}
   \@capteinstitution
-  \end{left}
   \vspace{1ex}}
 
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
