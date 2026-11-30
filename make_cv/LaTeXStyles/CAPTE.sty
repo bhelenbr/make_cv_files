@@ -269,13 +269,14 @@
 % CAPTE lists service with no date column, as
 %   Position, Description
 %   Organization          (only if the Organization column is filled in)
-%   dates
-% Overrides the default in EntryFormats.sty (#3 = position, #4 = organization).
-\renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#3}{}{#3, }#2\ifblank{#4}{}{\par #4}\par #1}
+%   dates                 (Start/End Date columns, e.g. 09/2023 -- present, if given; else years)
+% Overrides the default in EntryFormats.sty (#3 = position, #4 = organization, #5 = dates).
+\renewcommand{\serviceentry}[5]{\entry*[]\ifblank{#3}{}{#3, }#2\ifblank{#4}{}{\par #4}\par \ifblank{#5}{#1}{#5}}
 
 %%%%%%%%%% HONORS AND AWARDS FORMAT %%%%%%%%%%
 % CAPTE lists each award with no date column, as
 %   Award (and awarding organization, as written in the Title column)
 %   dates
-% Overrides the default in EntryFormats.sty (#1 = years, #2 = title, #3 = Organization).
-\renewcommand{\awardentry}[3]{\entry*[]#2\ifblank{#3}{}{\par #3}\par #1}
+%   (dates is the optional Date column, e.g. 09/2023 or 09/15/2023, if given; else years)
+% Overrides the default in EntryFormats.sty (#1 = years, #2 = title, #3 = Organization, #4 = dates).
+\renewcommand{\awardentry}[4]{\entry*[]#2\ifblank{#3}{}{\par #3}\par \ifblank{#4}{#1}{#4}}
