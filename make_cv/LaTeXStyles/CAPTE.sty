@@ -273,6 +273,15 @@
 % Overrides the default in EntryFormats.sty (#3 = position, #4 = organization, #5 = dates).
 \renewcommand{\serviceentry}[5]{\entry*[]\ifblank{#3}{}{#3, }#2\ifblank{#4}{}{\par #4}\par \ifblank{#5}{#1}{#5}}
 
+%%%%%%%%%% PROFESSIONAL DEVELOPMENT FORMAT %%%%%%%%%%
+% Continuing education is listed on one line with no date column, as
+%   Description. Organization, dates.
+% (". Organization" only if the Organization column is filled in; dates are the Start/End Date
+% columns, e.g. 06/04/2025, if given; else years)
+% Overrides the default in EntryFormats.sty (#1 = years, #2 = description, #4 = organization,
+% #5 = dates; #3 = position is not printed).
+\renewcommand{\profdevelopmententry}[5]{\entry*[]#2\ifblank{#4}{}{. #4}, \ifblank{#5}{#1}{#5}.}
+
 %%%%%%%%%% HONORS AND AWARDS FORMAT %%%%%%%%%%
 % CAPTE lists each award with no date column, as
 %   Award (and awarding organization, as written in the Title column)
