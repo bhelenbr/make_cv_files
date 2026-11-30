@@ -153,6 +153,53 @@
         \vspace {\bigskipamount}
       }
   }
+
+% \capteotherservice{<heading>}{<Type>, <Type>, ...}
+% Prints every service Type that make_cv wrote a file for (servicegroups = separate) except the
+% Types listed, using the list in \tabledir/Service-types.tex.  With one Type left it is a single
+% rubric titled <heading>; with several, <heading> followed by each Type as a subheading (as in
+% \capterubricgroup); with none, nothing.  Without the list file (older make_cv) it falls back to
+% Service_Community.
+\clist_new:N \l__capte_exclude_clist
+\clist_new:N \l__capte_types_clist
+\clist_new:N \l__capte_other_clist
+\tl_new:N \l__capte_type_tl
+\NewDocumentCommand \capteotherservice { m m }
+  {
+    \file_if_exist:nTF { \tabledir/Service-types.tex }
+      {
+        \group_begin:
+        \input{\tabledir/Service-types.tex}
+        \clist_set:Nn \l__capte_exclude_clist {#2}
+        \clist_set:No \l__capte_types_clist { \servicetypelist }
+        \clist_clear:N \l__capte_other_clist
+        \clist_map_inline:Nn \l__capte_types_clist
+          {
+            \seq_set_split:Nnn \l__capte_pair_seq { = } {##1}
+            \tl_set:Nx \l__capte_type_tl { \seq_item:Nn \l__capte_pair_seq {1} }
+            \clist_if_in:NVF \l__capte_exclude_clist \l__capte_type_tl
+              {
+                \clist_put_right:Nx \l__capte_other_clist
+                  { { \exp_not:V \l__capte_type_tl } = \exp_not:N \tabledir / \seq_item:Nn \l__capte_pair_seq {2} }
+              }
+          }
+        \int_case:nnF { \clist_count:N \l__capte_other_clist }
+          {
+            {0} { }
+            {1}
+              {
+                \seq_set_split:NnV \l__capte_pair_seq { = } \l__capte_other_clist
+                \exp_args:Nne \makerubricbody {#1} { \seq_item:Nn \l__capte_pair_seq {2} }
+              }
+          }
+          { \exp_args:NnV \capterubricgroup {#1} \l__capte_other_clist }
+        \group_end:
+      }
+      {
+        \file_if_exist:nT { \tabledir/Service_Community.tex }
+          { \makerubricbody {#1} { \tabledir/Service_Community } }
+      }
+  }
 \ExplSyntaxOff
 
 %%%%%%%%%% PRESENTATION FORMAT %%%%%%%%%%

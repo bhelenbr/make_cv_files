@@ -19,7 +19,7 @@
 %   Current/Active Research Activity ............. PersonalData/Research.capte.tex
 %   Membership in Organizations .................. PersonalData/Memberships.capte.tex
 %   Consultative and Advisory Positions Held ..... service data, Type = Professional (Tables_cv/Service_Professional.tex)
-%   Community Service ............................ service data, Type = Community (Service_Community.tex)
+%   Community Service ............................ service data, every Type except Professional, University, School, Department (Service-types.tex lists them)
 %   Services to the University/College/School .... service data, Type = University, School, Department
 %   Honors and Awards ............................ personal awards data
 %   Continuing Education Attended ................ professional development data (last 5 years, see make_cv.cfg)
@@ -117,8 +117,8 @@
 \IfFileExists{\tabledir/Service_Professional.tex}{
 \makerubricbody{\underline{Consultative and Advisory Positions Held}}{\tabledir/Service_Professional}}{}
 
-\IfFileExists{\tabledir/Service_Community.tex}{
-\makerubricbody{\underline{Community Service}}{\tabledir/Service_Community}}{}
+% Every service Type other than the four used for the other CAPTE sections
+\capteotherservice{\underline{Community Service}}{Professional, University, School, Department}
 
 \capterubricgroup{\underline{Services to the University/College/School on Committees/Councils/Commissions}}{%
   University-wide = \tabledir/Service_University,
