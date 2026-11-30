@@ -1,7 +1,7 @@
 % EntryFormats.sty -- layout of the entries that make_cv writes into the Tables_* files.
 %
 % make_cv writes data, not layout: each row is one macro holding the raw fields, e.g.
-%   \serviceentry{2009-2025}{Utica University Faculty Senate, Member}{University}
+%   \serviceentry{2009-2025}{Faculty Senate}{Member}{Utica University}
 % The definitions below give the standard make_cv look.  To change one, redefine it with
 % \renewcommand (or \renewenvironment) in cv.tex after the \usepackage lines, or in a format
 % style such as CAPTE.sty.  For example, to put the years after the description:
@@ -13,9 +13,10 @@
 
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
-% #1 = years (e.g. 2002-2006,2025-2026)  #2 = description  #3 = Type column (e.g. University)
-% #4 = Position column (e.g. Member, or "Chair, Member" if it changed; empty if there is none)
-\providecommand{\serviceentry}[4]{\entry*[#1] #2}
+% #1 = years (e.g. 2002-2006,2025-2026)  #2 = description
+% #3 = Position column (e.g. Member)  #4 = Organization column (e.g. Utica University)
+% (#3 and #4 are empty if the file has no such column)
+\providecommand{\serviceentry}[4]{\entry*[#1] #2\ifblank{#4}{}{, #4}}
 \providecommand{\profdevelopmententry}[4]{\entry*[#1] #2}
 
 %%%%%%%%%% PERSONAL AWARDS %%%%%%%%%%

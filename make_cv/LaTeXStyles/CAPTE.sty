@@ -219,8 +219,9 @@
   #5 -- #6\vspace{\capteentryskip}}
 
 %%%%%%%%%% SERVICE FORMAT %%%%%%%%%%
-% CAPTE lists service as "Description: dates" with no date column, e.g.
-%   Utica University Faculty Senate, Member: 2009-2025
-% Overrides the default in EntryFormats.sty.  The position (#4) is not printed because the
-% description usually already ends with it; to add it use  #2\ifblank{#4}{}{, #4}: #1
-\renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#4}{}{#4, }#2\par #1}
+% CAPTE lists service with no date column, as
+%   Position, Description
+%   Organization          (only if the Organization column is filled in)
+%   dates
+% Overrides the default in EntryFormats.sty (#3 = position, #4 = organization).
+\renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#3}{}{#3, }#2\ifblank{#4}{}{\par #4}\par #1}
