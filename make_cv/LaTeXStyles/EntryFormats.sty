@@ -20,8 +20,8 @@
 \providecommand{\profdevelopmententry}[4]{\entry*[#1] #2}
 
 %%%%%%%%%% PERSONAL AWARDS %%%%%%%%%%
-% #1 = years  #2 = title  #3 = Type column (Professional, University, ...)
-\providecommand{\awardentry}[3]{\entry*[#1]#2}
+% #1 = years  #2 = title  #3 = Organization
+\providecommand{\awardentry}[3]{\entry*[#1] #2\ifblank{#3}{}{, #3}}
 
 %%%%%%%%%% GRANTS %%%%%%%%%%
 % \grantssummary{allocated}{total}   line printed above the table

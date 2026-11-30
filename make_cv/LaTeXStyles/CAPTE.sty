@@ -272,3 +272,10 @@
 %   dates
 % Overrides the default in EntryFormats.sty (#3 = position, #4 = organization).
 \renewcommand{\serviceentry}[4]{\entry*[]\ifblank{#3}{}{#3, }#2\ifblank{#4}{}{\par #4}\par #1}
+
+%%%%%%%%%% HONORS AND AWARDS FORMAT %%%%%%%%%%
+% CAPTE lists each award with no date column, as
+%   Award (and awarding organization, as written in the Title column)
+%   dates
+% Overrides the default in EntryFormats.sty (#1 = years, #2 = title, #3 = Organization).
+\renewcommand{\awardentry}[3]{\entry*[]#2\ifblank{#3}{}{\par #3}\par #1}
