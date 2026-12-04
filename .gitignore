@@ -1,5 +1,15 @@
 /*/
 !/make_cv/
+!/Awards/
+!/Proposals & Grants/
+!/Scholarship/
+!/Service/
+!/Teaching/
+/Awards/*
+/Proposals & Grants/*
+/Scholarship/*
+/Service/*
+/Teaching/*
 .DS_Store
 *.pdf
 *.docx
