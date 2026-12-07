@@ -36,17 +36,22 @@
 \fi
 
 % Change the colours if you want
-\definecolor{SwishLineColour}{HTML}{88AC0B}
-\definecolor{MarkerColour}{HTML}{B6073F}
+% \definecolor{SwishLineColour}{HTML}{88AC0B}
+% \definecolor{MarkerColour}{HTML}{B6073F}
+% Clarkson brand core colors (Clarkson brand guide, p. 18)
+\definecolor{ClarksonGreen}{HTML}{004E42} % PMS 3305, RGB 0/78/66
+\definecolor{ClarksonGold}{HTML}{FFCD00}  % PMS 116, RGB 255/205/0
+\colorlet{SwishLineColour}{ClarksonGold}  % horizontal bars under section headings
+\colorlet{MarkerColour}{ClarksonGreen}    % icons, bullets and numbered markers
 % \definecolor{SwishLineColour}{HTML}{00FFFF}
 % \definecolor{MarkerColour}{HTML}{0000CC}
 
 % Change the size of colored numbering markers
 \newcommand*\circled[1]{\tikz[baseline=(char.base)]{
-   \node[shape=circle,text=white,fill=MarkerColour!80!black,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.35ex,minimum width=1.5em,text centered] (char) {#1};}}
+   \node[shape=circle,text=white,fill=MarkerColour,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.35ex,minimum width=1.5em,text centered] (char) {#1};}}
  
  \newcommand*\circlesmall[1]{\tikz[baseline=(char.base)]{
-   \node[shape=circle,text=white,fill=MarkerColour!80!black,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.15ex,minimum width=1.5em,text centered] (char) {#1};}}
+   \node[shape=circle,text=white,fill=MarkerColour,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.15ex,minimum width=1.5em,text centered] (char) {#1};}}
 
 % Counter for creating pdf bookmarks
 \newcounter{BookmarkCounter}
@@ -69,7 +74,7 @@
 \setlength{\subrubricbeforespace}{20pt}
 \def\@@rubrichead#1{%
   \begin{tikzpicture}[baseline]%\
-  \shade[left color=SwishLineColour!60!white, right color=white] rectangle (\@almosttextwidth,2.5pt);
+  \shade[left color=SwishLineColour, right color=white] rectangle (\@almosttextwidth,2.5pt);
   \node[font={\@rubricfont},inner sep=0pt,text ragged,anchor=south west,text depth=.5ex,text height=1.5ex] at (1pt,2pt) {#1};
   \end{tikzpicture}%
   \vspace\rubricspace%
@@ -80,7 +85,7 @@
 \subrubricalignment{l}
 
 % Convenience command to make the links in the header
-\newcommand{\makefield}[2]{\makebox[1.5em]{\color{MarkerColour!80!black}#1} #2}
+\newcommand{\makefield}[2]{\makebox[1.5em]{\color{MarkerColour}#1} #2}
 
 % Some further style tweaks
 \rubricalignment{l}
@@ -96,12 +101,12 @@
 % Modification to include the prefixmaker
 \prefix{%
   \hspace*{-1ex}
-  \color{MarkerColour!80!black}\@prefixmarker%
+  \color{MarkerColour}\@prefixmarker%
   \hspace*{1ex}%
 }
 
 % in case someone wants to use the itemize environment change bullet
-\renewcommand{\labelitemi}{\tikz\draw[MarkerColour!80!black,fill=MarkerColour!80!black] (0,0) circle (0.75ex);}
+\renewcommand{\labelitemi}{\tikz\draw[MarkerColour,fill=MarkerColour] (0,0) circle (0.75ex);}
 
 % \makerubricbody{<title>}{<file without .tex>}
 % Make a rubric titled <title> from a file that holds only the rubric body (\subrubric and
@@ -121,7 +126,7 @@
 % Command to make page continuation header
 \newcommand{\conthead}[1]{
   \begin{tikzpicture}[baseline]%\
-  \shade[left color=SwishLineColour!60!white, right color=white] rectangle (\@almosttextwidth,2.5pt);
+  \shade[left color=SwishLineColour, right color=white] rectangle (\@almosttextwidth,2.5pt);
   \node[font={\@rubricfont},inner sep=0pt,text ragged,anchor=south west,text depth=.5ex,text height=1.5ex] at (1pt,2pt) {#1\@continuedname};
   \end{tikzpicture}%
   \vspace\rubricspace%
@@ -161,10 +166,10 @@
 % Put the little link icon in the bibliography for urls & dois
 \RequirePackage{xpatch}
 \xpretofieldformat{doi}
-  {\textcolor{MarkerColour!80!black}{\scriptsize\faLink}}
+  {\textcolor{MarkerColour}{\scriptsize\faLink}}
   {}{}
 \xpretofieldformat{url}
-  {\textcolor{MarkerColour!80!black}{\scriptsize\faLink}}
+  {\textcolor{MarkerColour}{\scriptsize\faLink}}
   {}{}
 
 % Stylistic changes to bibliography
