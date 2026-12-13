@@ -52,7 +52,13 @@
 \usepackage{BooleanDefinitions}
 \usepackage{ABET}
 
-\input{ContactInfo.tex}
+% The ABET vita uses the contact details in PersonalData/ContactInfo.tex.
+% Its layout (smaller name and photo) is set in LaTeXStyles/ABET.sty.
+\input{\biodir/ContactInfo}
+
+% To change a detail for ABET only, set it again here, e.g.
+% \Degrees{Ph.D., P.E.}
+% \setboolean{usePhoto}{false}
 
 \begin{document}
 % Turn on logging

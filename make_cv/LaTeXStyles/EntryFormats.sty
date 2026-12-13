@@ -11,6 +11,45 @@
 % finished entries instead of these macros.
 \ProvidesPackage{EntryFormats}
 
+\RequirePackage{etoolbox}
+
+%%%%%%%%%% PERSONAL DATA (HEADER) %%%%%%%%%%
+% PersonalData/ContactInfo.tex holds only the data, e.g.
+%   \DisplayName{Jane U.\ Doe}            \Degrees{Ph.D.}
+%   \Institution{Somewhere University}   \Address{Somewhere, XX 16753}
+%   \Phone{(xxx) xxx-xxxx}               \Email{myemail@somewhere.edu}
+%   \LinkedIn{https://www.linkedin.com/in/me/}   \Webpage{https://mysite/}
+% A field that is left out or empty is left out of the header.
+% How the header looks is set by the format's style: CurveModifications.sty (CV),
+% ABET.sty, CAPTE.sty.  The values are stored in \my@DisplayName, \my@Degrees, ...;
+% in a .tex file use them inside \makeatletter ... \makeatother, or use \cvname,
+% \cvaddress and \cvemail below, which need no @.
+\newcommand{\DisplayName}[1]{\def\my@DisplayName{#1}}
+\newcommand{\Degrees}[1]{\def\my@Degrees{#1}}
+\newcommand{\Institution}[1]{\def\my@Institution{#1}}
+\newcommand{\Address}[1]{\def\my@Address{#1}}
+\newcommand{\Phone}[1]{\def\my@Phone{#1}}
+% Email and links are read with _ ~ # as ordinary characters, so j_doe@x.edu works as typed
+\newcommand{\my@defurl}[1]{\begingroup\catcode`\_=12 \catcode`\~=12 \catcode`\#=12 \my@@defurl#1}
+\def\my@@defurl#1#2{\endgroup\def#1{#2}}
+\newcommand{\Email}{\my@defurl\my@Email}
+\newcommand{\LinkedIn}{\my@defurl\my@LinkedIn}
+\newcommand{\Webpage}{\my@defurl\my@Webpage}
+% Defaults, so a ContactInfo.tex that leaves a field out still compiles
+\DisplayName{}\Degrees{}\Institution{}\Address{}\Phone{}\Email{}\LinkedIn{}\Webpage{}
+
+% Name with degrees, e.g. Jane U. Doe, Ph.D.
+\newcommand{\cvname}{\my@DisplayName\ifdefempty{\my@Degrees}{}{, \my@Degrees}}
+% Institution, address and phone, joined by commas, skipping empty ones
+\newcommand{\cvaddress}{{\def\my@sep{}%
+  \ifdefempty{\my@Institution}{}{\my@sep\my@Institution\def\my@sep{, }}%
+  \ifdefempty{\my@Address}{}{\my@sep\my@Address\def\my@sep{, }}%
+  \ifdefempty{\my@Phone}{}{\my@sep\my@Phone}}}
+\newcommand{\ifcvaddress}[2]{\ifboolexpr{test {\ifdefempty{\my@Institution}}
+  and test {\ifdefempty{\my@Address}} and test {\ifdefempty{\my@Phone}}}{#2}{#1}}
+% Email as a mailto: link
+\newcommand{\cvemail}{\href{mailto:\my@Email}{\my@Email}}
+
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
 % #1 = years (e.g. 2002-2006,2025-2026)  #2 = description

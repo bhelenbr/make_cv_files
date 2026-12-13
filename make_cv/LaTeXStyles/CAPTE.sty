@@ -89,17 +89,14 @@
   \ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
 
 %%%%%%%%%% HEADER %%%%%%%%%%
-% Set in ContactInfo.capte.tex:  \captename{Name, credentials}  \capteinstitution{Institution}
-\newcommand{\captename}[1]{\def\@captename{#1}}
-\newcommand{\capteinstitution}[1]{\def\@capteinstitution{#1}}
-\captename{Name}
-\capteinstitution{Name of Institution}
+% Name, degrees and institution come from PersonalData/ContactInfo.tex (\DisplayName,
+% \Degrees, \Institution; see EntryFormats.sty).
 \newcommand{\makecapteheader}{%
   \begin{center}
   {\Large\bfseries CURRICULUM VITAE}\par\vspace{1.5ex}
   \end{center}
-  {\@captename}\par%\vspace{0.5ex}
-  \@capteinstitution
+  \cvname\par%\vspace{0.5ex}
+  \my@Institution
   \vspace{1ex}}
 
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)

@@ -8,7 +8,7 @@
 % https://pypi.org/project/make-cv/
 %
 % Where each CAPTE section comes from:
-%   Name, Institution ............................ PersonalData/ContactInfo.capte.tex
+%   Name, Institution ............................ PersonalData/ContactInfo.tex (CAPTE/ContactInfo.tex can override)
 %   Education .................................... PersonalData/Education.capte.tex
 %   Licensure Information ........................ PersonalData/Licensure.capte.tex
 %   Certifications ............................... PersonalData/Certifications.capte.tex
@@ -45,8 +45,12 @@
 \usepackage{BooleanDefinitions}
 \usepackage{CAPTE}
 
-\input{ContactInfo.tex}
+% The CAPTE CV uses the name and institution in PersonalData/ContactInfo.tex.
+% The header layout is set in LaTeXStyles/CAPTE.sty.
+\input{\biodir/ContactInfo}
 
+% CAPTE lists credentials after the name.  To show different ones than the CV, set them here:
+% \Degrees{PT, DPT, PhD}
 
 \begin{document}
 % Turn on logging

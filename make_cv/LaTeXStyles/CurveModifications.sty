@@ -87,6 +87,29 @@
 % Convenience command to make the links in the header
 \newcommand{\makefield}[2]{\makebox[1.5em]{\color{MarkerColour}#1} #2}
 
+%%%%%%%%%% HEADER %%%%%%%%%%
+% The data (\DisplayName, \Email, ...) is set in PersonalData/ContactInfo.tex; see
+% EntryFormats.sty.  A ContactInfo.tex that still has its own \leftheader, \rightheader
+% or \photo keeps working: it is read after this file, so its versions win.
+\newcommand{\cvnamefont}{\LARGE\bfseries\sffamily}
+\newcommand{\cvphotoscale}{0.13}
+% Email, LinkedIn and webpage icons, skipping empty ones
+\newcommand{\cvlinks}{%
+  \ifdefempty{\my@Email}{}{\makefield{\faEnvelope[regular]}{\cvemail} }%
+  \ifdefempty{\my@LinkedIn}{}{\makefield{\faLinkedin}{\href{\my@LinkedIn}{LinkedIn}} }%
+  \ifdefempty{\my@Webpage}{}{\makefield{\faGlobe}{\href{\my@Webpage}{Webpage}}}}
+\newcommand{\ifcvlinks}[2]{\ifboolexpr{test {\ifdefempty{\my@Email}}
+  and test {\ifdefempty{\my@LinkedIn}} and test {\ifdefempty{\my@Webpage}}}{#2}{#1}}
+\leftheader{%
+  {\cvnamefont\cvname}%
+  \ifcvaddress{\\\cvaddress}{}%
+  \ifcvlinks{\\\cvlinks}{}}
+\rightheader{~}
+% Photo (PersonalData/photo) when usePhoto is true, unless ContactInfo.tex set one itself
+\AtEndPreamble{%
+  \ifthenelse{\boolean{usePhoto}}{%
+    \ifdef{\photo@file}{}{\photo[r]{\biodir/photo}\photoscale{\cvphotoscale}}}{}}
+
 % Some further style tweaks
 \rubricalignment{l}
 \renewcommand{\arraystretch}{1.25}
