@@ -12,7 +12,7 @@
 %   Education .................................... PersonalData/Education.tex (layout in CAPTE.sty)
 %   Licensure Information ........................ PersonalData/Licensure.capte.tex
 %   Certifications ............................... PersonalData/Certifications.capte.tex
-%   Employment and Positions Held ................ PersonalData/Employment.capte.tex
+%   Employment and Positions Held ................ PersonalData/Employment.tex (layout in CAPTE.sty)
 %   Peer Reviewed Publications ................... scholarship.bib (journal, refereed, book keywords)
 %   Peer Reviewed Presentations .................. scholarship.bib (conference, invited keywords)
 %   Funded/In Review Grant Activity .............. grants file (and proposals file if proposals = true in make_cv.cfg)
@@ -69,7 +69,8 @@
 \makerubric{Certifications}
 }{}
 
-\makerubric{Employment}
+% Employment entries are in PersonalData/Employment.tex; CAPTE.sty sets how they look
+\makerubricbody{\underline{Employment and Positions Held}}{\biodir/Employment}
 
 \nocite{*}
 

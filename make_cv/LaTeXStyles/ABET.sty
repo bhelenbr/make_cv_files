@@ -45,3 +45,8 @@
     \global\let\newpage\old@newpage%
     \global\let\pagebreak\old@pagebreak%
     \global\let\nopagebreak\old@nopagebreak}
+
+% Employment (PersonalData/Employment.tex): ABET asks for each position with whether it
+% is full-time or part-time, so the position's Text follows the title on the same line,
+% e.g. \position[Full-time]{2014 -- }{Professor}
+\RenewExpandableDocumentCommand{\position}{+O{} +m +m}{\entry*[#2] #3\ifblank{#1}{}{, #1}}

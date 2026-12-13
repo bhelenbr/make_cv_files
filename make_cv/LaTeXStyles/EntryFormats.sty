@@ -65,6 +65,23 @@
   \ifblank{#2}{}{\my@sep#2\def\my@sep{, }}%
   \ifblank{#3}{}{\my@sep#3}}}
 
+%%%%%%%%%% EMPLOYMENT %%%%%%%%%%
+% PersonalData/Employment.tex holds only the entries, newest first: each employer,
+% followed by the positions held there.
+%   \institution[Years][Text]{Name}      e.g. \institution{Clarkson University, Potsdam, NY}
+%   \position[Text]{Years}{Title}        e.g. \position[Department of Mathematics]{2020 -- }{Assistant Professor}
+% Years and Text are optional.  The templates put the entries under an "Employment History"
+% heading (\makerubricbody), so the file has no rubric of its own.
+% Default look: the employer as a sub-heading (with its years, if given) and its Text below;
+% each position as [Years]  Title (bold), with its Text on the next line.
+% Both must expand straight to a CurVe \subrubric or \entry (they start table rows), so
+% they are expandable commands; a redefinition must be one too (\RenewExpandableDocumentCommand).
+\NewExpandableDocumentCommand{\institution}{+O{} +O{} +m}{%
+  \subrubric{#3\ifblank{#1}{}{, #1}}%
+  \ifblank{#2}{}{\entry*[] #2}}
+\NewExpandableDocumentCommand{\position}{+O{} +m +m}{\entry*[#2]%
+  \textbf{#3}\ifblank{#1}{}{\par #1}}
+
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
 % #1 = years (e.g. 2002-2006,2025-2026)  #2 = description

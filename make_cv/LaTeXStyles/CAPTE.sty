@@ -105,6 +105,18 @@
 \renewcommand{\education}[5]{\entry*[]%
   #2\ifblank{#4}{}{\par #4}\ifblank{#3}{}{\par #3}\ifblank{#1}{}{\par #1}}
 
+% Employment (PersonalData/Employment.tex, \institution[Years][Text]{Name} and
+% \position[Text]{Years}{Title}): CAPTE asks for each position with its title, rank or
+% tenure status, institution and location, and duration, one per line.  The employer
+% prints nothing itself; each position repeats it.  Put the rank / tenure status in the
+% position's Text, e.g. \position[Tenured]{August 2019 -- present}{Associate Professor}
+% (\institution only records the name, between table rows, like CurVe's \subrubric does.)
+\RenewExpandableDocumentCommand{\institution}{+O{} +O{} +m}{%
+  \@nextentry\noalign{\gdef\@nextentry{}\gdef\my@employer{#3}}}
+\def\my@employer{}
+\RenewExpandableDocumentCommand{\position}{+O{} +m +m}{\entry*[]%
+  #3\ifblank{#1}{}{\par #1}\ifdefempty{\my@employer}{}{\par \my@employer}\ifblank{#2}{}{\par #2}}
+
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
 \renewcommand{\makerubrichead}[1]{%
 \stepcounter{BookmarkCounter}%
