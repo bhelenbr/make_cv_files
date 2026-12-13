@@ -50,6 +50,21 @@
 % Email as a mailto: link
 \newcommand{\cvemail}{\href{mailto:\my@Email}{\my@Email}}
 
+%%%%%%%%%% EDUCATION %%%%%%%%%%
+% PersonalData/Education.tex holds only the entries, one per degree, newest first:
+%   \education{Years}{Degree}{Department}{School}{Text}
+%   \education{2009 -- 2013}{Ph.D.}{High Energy Magic}{Unseen University}{Thesis: \emph{...}}
+% Leave a field empty ({}) to leave it out.  The CV, ABET and CAPTE templates put the
+% entries under an "Education" heading (\makerubricbody), so the file has no rubric of its own.
+% Default look: [Years]  Degree, Department, School   (bold), then Text on the next line.
+\providecommand{\education}[5]{\entry*[#1]%
+  \textbf{\my@joincomma{#2}{#3}{#4}}\ifblank{#5}{}{\par #5}}
+% Join up to three fields with ", ", skipping empty ones
+\newcommand{\my@joincomma}[3]{{\def\my@sep{}%
+  \ifblank{#1}{}{#1\def\my@sep{, }}%
+  \ifblank{#2}{}{\my@sep#2\def\my@sep{, }}%
+  \ifblank{#3}{}{\my@sep#3}}}
+
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
 % #1 = years (e.g. 2002-2006,2025-2026)  #2 = description

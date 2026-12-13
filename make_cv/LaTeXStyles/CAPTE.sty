@@ -99,6 +99,12 @@
   \my@Institution
   \vspace{1ex}}
 
+% Education (PersonalData/Education.tex, \education{Years}{Degree}{Department}{School}{Text}):
+% CAPTE asks for degree, institution, major and date awarded, one per line.
+% The Text field is not shown.
+\renewcommand{\education}[5]{\entry*[]%
+  #2\ifblank{#4}{}{\par #4}\ifblank{#3}{}{\par #3}\ifblank{#1}{}{\par #1}}
+
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
 \renewcommand{\makerubrichead}[1]{%
 \stepcounter{BookmarkCounter}%

@@ -9,7 +9,7 @@
 %
 % Where each CAPTE section comes from:
 %   Name, Institution ............................ PersonalData/ContactInfo.tex (CAPTE/ContactInfo.tex can override)
-%   Education .................................... PersonalData/Education.capte.tex
+%   Education .................................... PersonalData/Education.tex (layout in CAPTE.sty)
 %   Licensure Information ........................ PersonalData/Licensure.capte.tex
 %   Certifications ............................... PersonalData/Certifications.capte.tex
 %   Employment and Positions Held ................ PersonalData/Employment.capte.tex
@@ -58,7 +58,8 @@
 
 \makecapteheader
 
-\makerubric{Education}
+% Education entries are in PersonalData/Education.tex; CAPTE.sty sets how they look
+\makerubricbody{\underline{Education}}{\biodir/Education}
 
 \IfFileExists{Licensure.tex}{
 \makerubric{Licensure}
