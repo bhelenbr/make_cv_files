@@ -1,10 +1,11 @@
 % Employment, newest first: each employer, followed by the positions held there.
-%   \institution[Years][Text]{Name}
-%   \position[Text]{Years}{Title}
-% Years and Text are optional.  How the entries look is set in
-% LaTeXStyles/EntryFormats.sty (CV), ABET.sty and CAPTE.sty.
-\institution{A Place I Worked, City, ST}
-  \position[Cast spells, ate toads, etc.]{2014 -- }{Community Witch}
-  \position[Searched for toads, cleaned brooms, etc.]{2012 -- 2014}{Witch in Training}
-\institution{Another Place I Worked, City, ST}
-  \position[Information Technology Department, School of Engineering, Science and Technology.]{2013 -- 2015}{Lecturer}
+%   \institution[Years]{Name}{Address}{Text}
+%   \position[Options]{Years}{Title}{Text}
+% Years of an institution are optional; Address and Text may be empty ({}).
+% Position options: parttime=true or false (default false), tenured=<status> (default empty).
+% How the entries look is set in LaTeXStyles/EntryFormats.sty (CV), ABET.sty and CAPTE.sty.
+\institution{A Place I Worked}{City, ST}{}
+  \position[tenured=Tenured]{2014 -- }{Community Witch}{Cast spells, ate toads, etc.}
+  \position{2012 -- 2014}{Witch in Training}{Searched for toads, cleaned brooms, etc.}
+\institution{Another Place I Worked}{City, ST}{}
+  \position[parttime=true]{2013 -- 2015}{Lecturer}{Information Technology Department, School of Engineering, Science and Technology.}

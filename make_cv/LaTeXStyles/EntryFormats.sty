@@ -68,19 +68,50 @@
 %%%%%%%%%% EMPLOYMENT %%%%%%%%%%
 % PersonalData/Employment.tex holds only the entries, newest first: each employer,
 % followed by the positions held there.
-%   \institution[Years][Text]{Name}      e.g. \institution{Clarkson University, Potsdam, NY}
-%   \position[Text]{Years}{Title}        e.g. \position[Department of Mathematics]{2020 -- }{Assistant Professor}
-% Years and Text are optional.  The templates put the entries under an "Employment History"
-% heading (\makerubricbody), so the file has no rubric of its own.
-% Default look: the employer as a sub-heading (with its years, if given) and its Text below;
-% each position as [Years]  Title (bold), with its Text on the next line.
+%   \institution[Years]{Name}{Address}{Text}
+%   \position[Options]{Years}{Title}{Text}
+%   e.g. \institution{Clarkson University}{Potsdam, NY}{}
+%          \position[tenured=Tenured]{2020 -- }{Associate Professor}{Department of Mathematics}
+%          \position[parttime=true]{2018 -- 2020}{Adjunct Professor}{}
+% Years of an institution are optional; Address and Text may be empty ({}).
+% Position options (key=value, comma separated):
+%   parttime = true or false (default false; "parttime" alone means true)
+%   tenured  = tenure status, e.g. Tenured or Tenure track (default empty)
+% The templates put the entries under an "Employment History" heading (\makerubricbody),
+% so the file has no rubric of its own.
+% Default look: "Name, Address, Years" as a sub-heading (empty parts left out) and its Text below;
+% each position as [Years]  Title (bold), with its Text on the next line.  The options
+% are not shown in the CV; ABET.sty and CAPTE.sty use them.
 % Both must expand straight to a CurVe \subrubric or \entry (they start table rows), so
 % they are expandable commands; a redefinition must be one too (\RenewExpandableDocumentCommand).
-\NewExpandableDocumentCommand{\institution}{+O{} +O{} +m}{%
-  \subrubric{#3\ifblank{#1}{}{, #1}}%
-  \ifblank{#2}{}{\entry*[] #2}}
-\NewExpandableDocumentCommand{\position}{+O{} +m +m}{\entry*[#2]%
-  \textbf{#3}\ifblank{#1}{}{\par #1}}
+% Inside a redefinition, after the \entry, \setpositionoptions{#1} reads the options; then
+% \ifpositionparttime{<part-time>}{<full-time>} and \positiontenured give them.
+\ExplSyntaxOn
+\bool_new:N \l__makecv_parttime_bool
+\tl_new:N \l__makecv_tenured_tl
+\keys_define:nn { makecv/position }
+  {
+    parttime .bool_set:N = \l__makecv_parttime_bool ,
+    parttime .default:n  = true ,
+    tenured  .tl_set:N   = \l__makecv_tenured_tl ,
+  }
+\NewDocumentCommand{\setpositionoptions}{m}
+  {
+    \bool_set_false:N \l__makecv_parttime_bool
+    \tl_clear:N \l__makecv_tenured_tl
+    \keys_set:nn { makecv/position } {#1}
+  }
+\NewExpandableDocumentCommand{\ifpositionparttime}{+m +m}
+  { \bool_if:NTF \l__makecv_parttime_bool {#1} {#2} }
+\NewExpandableDocumentCommand{\positiontenured}{}{ \tl_use:N \l__makecv_tenured_tl }
+\NewExpandableDocumentCommand{\ifpositiontenured}{+m +m}
+  { \tl_if_blank:VTF \l__makecv_tenured_tl {#2} {#1} }
+\ExplSyntaxOff
+\NewExpandableDocumentCommand{\institution}{+O{} +m +m +m}{%
+  \subrubric{\my@joincomma{#2}{#3}{#1}}%
+  \ifblank{#4}{}{\entry*[] #4}}
+\NewExpandableDocumentCommand{\position}{+O{} +m +m +m}{\entry*[#2]%
+  \setpositionoptions{#1}\textbf{#3}\ifblank{#4}{}{\par #4}}
 
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
