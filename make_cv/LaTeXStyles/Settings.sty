@@ -10,6 +10,12 @@
 \RequirePackage{etoolbox}
 \patchcmd{\TX@trial}{\let\TX@vwarn\@empty}{\let\TX@vwarn\@empty\let\vcenter@text\vtop}{}%
   {\PackageWarningNoLine{Settings}{Could not patch tabularx trial for very long tables}}
+% ltablex (loaded by xltabular) typesets the final pass with \LTchunksize=\maxdimen,
+% so the whole table is built as one box (and copied) before longtable splits it
+% into pages.  For tables of hundreds of rows this wastes a lot of TeX's main memory
+% ("TeX capacity exceeded" at \end{xltabular}).  Use normal page-sized chunks.
+\patchcmd{\XLT@ii@TX@endtabularx}{\LTchunksize\maxdimen}{\LTchunksize=20\relax}{}%
+  {\PackageWarningNoLine{Settings}{Could not patch xltabular chunk size for very long tables}}
 \RequirePackage{varwidth} % for minipage with variable width
 \RequirePackage[nohead,nofoot,hmargin=2.25cm,vmargin=2cm]{geometry}
 %\RequirePackage{babel} % for managing multiple language formats
