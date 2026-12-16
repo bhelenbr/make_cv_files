@@ -5,3 +5,4 @@ googleid =
 webscraperid = 
 scopusid = 
 orcid = 
+openalexid =
