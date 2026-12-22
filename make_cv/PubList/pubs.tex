@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+
+% Set page size
+\textwidth = 6.5 in
+\textheight = 9 in
+\oddsidemargin = 0.0 in
+\evensidemargin = 0.0 in
+\topmargin = 0.0 in
+\headheight = 0.0 in
+\headsep = 0.0 in
+\parindent= 0 in  
+
+% Default biblatex style used for the publication list is numeric-comp. If you wish to use a different style or pass other options to biblatex you can change them here. 
+\usepackage[style=ieee,sorting=ydnt,uniquename=init,defernumbers=true,giveninits=true,maxnames=20,eprint=false,isbn=false]{biblatex}
+
+% Add bib file to make bibliography information
+\addbibresource{../../Scholarship/scholarship.bib}
+
+% Style Modifications and Command Definitons
+\makeatletter
+\def\input@path{{../LaTeXStyles/}}
+\makeatother
+
+\usepackage{Settings}
+\usepackage{UnicodeConversion}
+\usepackage{BibModifications}
+\usepackage{BooleanDefinitions}
+\usepackage{FAR}
+
+\defbibheading{contbibnumbered}{\section{#1\label{#1}}}
+
+%% CV Header Info
+\input{\biodir/ContactInfo}
+
+\title{List of Publications}
+\author{\cvname}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+In the following a + indicates a graduate advisee, and a * indicates an undergraduate advisee.  The number in brackets is the number of citations as reported by Google Scholar. \par 
+
+\nocite{*}
+
+\ifthenelse{\boolean{arXiv}}{
+\printbibliography[heading={contbibnumbered},title={Preprints},keyword=arXiv]
+}{}
+
+\ifthenelse{\boolean{journal}}{
+\printbibliography[heading={contbibnumbered},title={Journal Articles},keyword=journal]
+}{}
+
+\ifthenelse{\boolean{refereed}}{
+\printbibliography[heading={contbibnumbered},title={Refereed Conference Papers},keyword=refereed]
+}{}
+
+\ifthenelse{\boolean{book}}{
+\printbibliography[heading={contbibnumbered},title={Book Chapters},keyword=book]
+}{}
+
+\ifthenelse{\boolean{patent}}{
+\printbibliography[heading={contbibnumbered},title={Patents},keyword=patent]
+}{}
+
+\ifthenelse{\boolean{conference}}{
+\printbibliography[heading={contbibnumbered},title={Conference Presentations},keyword=conference]
+}{}
+
+\ifthenelse{\boolean{techreport}}{
+\printbibliography[heading={contbibnumbered},title={Technical Reports},keyword=techreport]
+}{}
+
+\ifthenelse{\boolean{user1}}{
+\printbibliography[heading={contbibnumbered},title={User-Defined Category 1},keyword=user1]
+}{}
+
+\ifthenelse{\boolean{user2}}{
+\printbibliography[heading={contbibnumbered},title={User-Defined Category 2},keyword=user2]
+}{}
+
+\ifthenelse{\boolean{invited}}{
+\printbibliography[heading={contbibnumbered},title={Invited Talks},keyword=invited]
+}{}
+
+\includeCheck{\tabledir/Theses}{
+\makerubrichead{Graduate Theses}
+\input{\tabledir/Theses.tex}
+}
+
+\IfFileExists{timestamp.tex}{\input{timestamp.tex}}
+
+\end{document}
+
+
+
+
