@@ -55,77 +55,127 @@
 \section{SCHOLARLY OUTPUT}
 In the following a + indicates a graduate advisee, and a * indicates an undergraduate advisee.  The number in brackets is the number of citations as reported by Google Scholar.
 
+\IfFileExists{Tables_far/GoogleStats.tex}{
 \subsection{Publication Statistics}
+}{\IfFileExists{Tables_far/ScopusStats.tex}{
+\subsection{Publication Statistics}
+}{\IfFileExists{Tables_far/OpenAlexStats.tex}{
+\subsection{Publication Statistics}
+}{}}}
 \input{Tables_far/GoogleStats.tex}
 \input{Tables_far/ScopusStats.tex}
 \input{Tables_far/OpenAlexStats.tex}
 
+\IfFileExists{Tables_far/arXiv.tex}{
 \subsection{Preprints}
 \input{Tables_far/arXiv.tex}
+}{}
 
+\IfFileExists{Tables_far/journal.tex}{
 \subsection{Journal Papers}
 \input{Tables_far/journal.tex}
+}{}
 
+\IfFileExists{Tables_far/refereed.tex}{
 \subsection{Refereed Conference Papers}
 \input{Tables_far/refereed.tex}
+}{}
 
+\IfFileExists{Tables_far/book.tex}{
 \subsection{Books \& Book Chapters}
 \input{Tables_far/book.tex}
+}{}
 
+\IfFileExists{Tables_far/patent.tex}{
 \subsection{Patents}
 \input{Tables_far/patent.tex}
+}{}
 
+\IfFileExists{Tables_far/conference.tex}{
 \subsection{Conferences}
 \input{Tables_far/conference.tex}
+}{}
 
+\IfFileExists{Tables_far/techreport.tex}{
 \subsection{Technical Reports}
 \input{Tables_far/techreport.tex}
+}{}
 
+\IfFileExists{Tables_far/user1.tex}{
 \subsection{User-Defined Category 1}
 \input{Tables_far/user1.tex}
+}{}
 
-\section{User-Defined Category 2}
+\IfFileExists{Tables_far/user2.tex}{
+\subsection{User-Defined Category 2}
 \input{Tables_far/user2.tex}
+}{}
 
+\IfFileExists{Tables_far/invited.tex}{
 \subsection{Invited Talks}
 \input{Tables_far/invited.tex}
+}{}
 
 \subsection{Other Scholarly Works}
 
 \section{AWARDS}
+\IfFileExists{Tables_far/PersonalAwards.tex}{
 \subsection{Personal Awards}
 \input{Tables_far/PersonalAwards.tex}
+}{}
 
+\IfFileExists{Tables_far/StudentAwards.tex}{
 \subsection{Student Awards}
 \input{Tables_far/StudentAwards.tex}
+}{}
 
 \section{SERVICE}
+\IfFileExists{Tables_far/Service.tex}{
 \subsection{Service}
 \input{Tables_far/Service.tex}
+}{}
 
+\IfFileExists{Tables_far/ProspectiveVisits.tex}{
 \subsection{Prospective Visits}
 \input{Tables_far/ProspectiveVisits.tex}
+}{}
 
+\IfFileExists{Tables_far/Reviews.tex}{
 \subsection{Reviewing}
 \input{Tables_far/Reviews.tex}
+}{}
 
+\IfFileExists{Tables_far/AdviseeCounts.tex}{
 \section{UNDERGRADUATE ADVISING}
+}{\IfFileExists{Tables_far/AdvisingEvals.tex}{
+\section{UNDERGRADUATE ADVISING}
+}{}}
 \input{Tables_far/AdviseeCounts.tex}
 \input{Tables_far/AdvisingEvals.tex}
 
+\IfFileExists{Tables_far/GradAdvisees.tex}{
 \section{GRADUATE ADVISEES \& THESES}
+}{\IfFileExists{Tables_far/ThesisCommittees.tex}{
+\section{GRADUATE ADVISEES \& THESES}
+}{}}
 \input{Tables_far/GradAdvisees.tex}
 
+\IfFileExists{Tables_far/ThesisCommittees.tex}{
 \subsection{Thesis Committees}
 \input{Tables_far/ThesisCommittees.tex}
+}{}
 
+\IfFileExists{Tables_far/UndergradResearch.tex}{
 \section{UNDERGRADUATE RESEARCH}
 \input{Tables_far/UndergradResearch.tex}
+}{}
 
 \section{TEACHING}
+\IfFileExists{Tables_far/Teaching.tex}{
 \subsection{Teaching Evaluations}
 This table includes all classes taught that had reported teaching evaluations.  Question 19 is ``Overall, how would you rate this instructor?''  Question 20 is ``Overall, how would you rate this course?''. The scores are out of 5 and the University average evaluation is approximately 4.1. 
 \input{Tables_far/Teaching.tex}
+}{}
 
 \subsection{Course Development}
 
@@ -141,19 +191,26 @@ Please provide: job title, workplace info (company name, address, supervisor) av
 
 \section{PROFESSIONAL DEVELOPMENT ACTIVITIES}
 \subsection{Licensure and Advanced Certification}
+\IfFileExists{Tables_far/ProfDevelopment.tex}{
 \subsection{Professional Development}
 \input{Tables_far/ProfDevelopment.tex}
+}{}
 
+\IfFileExists{Tables_far/Expenditures.tex}{
 \section{ACTIVE GRANTS}
+}{\IfFileExists{Tables_far/Grants.tex}{
+\section{ACTIVE GRANTS}
+}{}}
 \input{Tables_far/Expenditures.tex}
 \input{Tables_far/Grants.tex}
 
+\IfFileExists{Tables_far/Proposals.tex}{
 \section{PROPOSALS SUBMITTED}
 \input{Tables_far/Proposals.tex}
+}{}
 
 \section{NARRATIVE}
 
 \section{GOALS}
 
 \end{document}
-
