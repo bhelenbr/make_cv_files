@@ -6,7 +6,8 @@
 % It loads CurveModifications.sty (so every command the CV, make_cv tables and
 % bibliography use is still defined) and then takes out the color and decoration:
 %   - black text and black links (no blue links, no colored icons or bullets)
-%   - section headings in bold serif with a thin black rule, instead of the green swish
+%   - no bold anywhere, and every heading (name, sections, subsections) at the normal text size
+%   - section headings in the text font with a thin black rule, instead of the green swish
 %   - no bookmark icon in front of entries
 %   - publication and table numbers printed as [1] and 1. instead of colored circles
 %   - no link icon before DOIs/URLs, no icons in the header (email | LinkedIn | Webpage)
@@ -19,13 +20,18 @@
 \hypersetup{allcolors=black}
 
 %%%%%%%%%% FONTS %%%%%%%%%%
-% Headings in the same serif family as the text
-\rubricfont{\Large\bfseries}
-\subrubricfont{\large\bfseries}
-\renewcommand{\cvnamefont}{\LARGE\bfseries}
+% No bold: \textbf and \bfseries give the normal weight in every family (this also
+% un-bolds the degree/position titles and the bolded own name in the publications)
+\DeclareFontSeriesDefault[rm]{bf}{m}
+\DeclareFontSeriesDefault[sf]{bf}{m}
+\DeclareFontSeriesDefault[tt]{bf}{m}
+% Name and headings at the normal text size, in the same serif family as the text
+\rubricfont{\normalsize}
+\subrubricfont{\normalsize}
+\renewcommand{\cvnamefont}{\normalsize}
 
 %%%%%%%%%% SECTION HEADINGS %%%%%%%%%%
-% Bold title over a thin black rule.  For no rule at all, set \plainrulewidth to 0pt.
+% Title over a thin black rule.  For no rule at all, set \plainrulewidth to 0pt.
 \newlength{\plainrulewidth}
 \setlength{\plainrulewidth}{0.4pt}
 \def\@@rubrichead#1{%
