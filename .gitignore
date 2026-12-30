@@ -5,11 +5,13 @@
 !/Scholarship/
 !/Service/
 !/Teaching/
+!/External Work/
 /Awards/*
 /Proposals & Grants/*
 /Scholarship/*
 /Service/*
 /Teaching/*
+/External Work/*
 .DS_Store
 *.pdf
 *.docx
@@ -25,5 +27,6 @@ make_cv/Web/*.css
 !Scholarship/scholarship.bib
 !Service/*.xlsx
 !Teaching/*.xlsx
+!External\ Work/*.xlsx
 make_cv/Backups/*
 

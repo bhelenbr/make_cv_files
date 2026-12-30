@@ -179,11 +179,15 @@ This table includes all classes taught that had reported teaching evaluations.  
 
 \subsection{Innovative Activities}
 
+\IfFileExists{Tables_far/ClinicalWork.tex}{
 \section{CLINICAL WORK}
-Please provide: job title, workplace info (name, address, supervisor), client populations (including age groups and conditions), average hours per week, and a general description of work.
+\input{Tables_far/ClinicalWork.tex}
+}{}
 
+\IfFileExists{Tables_far/Consulting.tex}{
 \section{CONSULTING ACTIVITIES}
-Please provide: job title, workplace info (company name, address, supervisor) average hours per week, and a general description of work.
+\input{Tables_far/Consulting.tex}
+}{}
 
 \section{OUTREACH ACTIVITIES}
 

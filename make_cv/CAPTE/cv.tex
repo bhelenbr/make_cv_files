@@ -18,7 +18,9 @@
 %   Funded/In Review Grant Activity .............. grants file (and proposals file if proposals = true in make_cv.cfg)
 %   Current/Active Research Activity ............. PersonalData/Research.capte.tex
 %   Membership in Organizations .................. PersonalData/Memberships.tex (layout in CAPTE.sty)
-%   Consultative and Advisory Positions Held ..... service data, Type = Professional (Tables_cv/Service_Professional.tex)
+%   Clinical Work ................................ External Work/clinical work data.xlsx
+%   Consultative and Advisory Positions Held ..... consulting data (External Work/consulting data.xlsx) and
+%                                                  service data, Type = Professional (Tables_cv/Service_Professional.tex)
 %   Community Service ............................ service data, every Type except Professional, University, School, Department (Service-types.tex lists them)
 %   Services to the University/College/School .... service data, Type = University, School, Department
 %   Honors and Awards ............................ personal awards data
@@ -73,6 +75,11 @@
 % Employment entries are in PersonalData/Employment.tex; CAPTE.sty sets how they look
 \makerubricbody{\underline{Employment and Positions Held}}{\biodir/Employment}
 
+% Clinical work entries are in External Work/clinical work data.xlsx
+\includeCheck{\tabledir/ClinicalWork}{
+\makerubricbody{\underline{Clinical Work}}{\tabledir/ClinicalWork}
+}
+
 \nocite{*}
 
 \makerubrichead{\underline{Peer Reviewed Publications}}
@@ -121,9 +128,19 @@
 
 % Service is written one file per Type (servicegroups = separate in make_cv.cfg),
 % e.g. Tables_cv/Service_Professional.tex.  The section titles are set here.
+% Consulting entries (External Work/consulting data.xlsx) go under Consultative and Advisory
+% Positions too; when there is Professional service as well, each gets a subheading.
+% (make_cv writes a table file only for a section that is turned on in make_cv.cfg.)
+\IfFileExists{\tabledir/Consulting.tex}{%
+\IfFileExists{\tabledir/Service_Professional.tex}{%
+\capterubricgroup{\underline{Consultative and Advisory Positions Held}}{%
+  Consulting = \tabledir/Consulting,
+  Advisory Positions = \tabledir/Service_Professional}}{%
+\makerubricbody{\underline{Consultative and Advisory Positions Held}}{\tabledir/Consulting}}}{%
+\IfFileExists{\tabledir/Service_Professional.tex}{%
+\makerubricbody{\underline{Consultative and Advisory Positions Held}}{\tabledir/Service_Professional}}{}}
+
 \ifthenelse{\boolean{Service}}{
-\IfFileExists{\tabledir/Service_Professional.tex}{
-\makerubricbody{\underline{Consultative and Advisory Positions Held}}{\tabledir/Service_Professional}}{}
 
 % Every service Type other than the four used for the other CAPTE sections
 \capteotherservice{\underline{Community Service}}{Professional, University, School, Department}

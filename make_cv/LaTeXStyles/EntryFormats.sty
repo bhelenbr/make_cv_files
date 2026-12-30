@@ -169,6 +169,23 @@
 \providecommand{\serviceentry}[5]{\entry*[#1] #2\ifblank{#4}{}{, #4}}
 \providecommand{\profdevelopmententry}[5]{\entry*[#1] #2}
 
+%%%%%%%%%% CONSULTING AND CLINICAL WORK %%%%%%%%%%
+% From External Work/consulting data.xlsx and clinical work data.xlsx, newest first.
+% Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
+% #1 = dates (e.g. 09/2023 -- present, 06/2021 -- 08/2022 or 05/2024; empty without a Start Date)
+% #2 = title  #3 = workplace  #4 = workplace address  #5 = supervisor
+% #6 = average hours per week  #7 = description        (any of #2-#7 may be empty)
+% Default look: [dates]  Title (bold), Workplace, Address
+%                        Supervisor: name; N hours/week
+%                        Description
+\newcommand{\my@externalwork}[7]{\entry*[#1]%
+  \textbf{#2}\ifblank{#3}{}{, #3}\ifblank{#4}{}{, #4}%
+  \ifboolexpr{test {\ifblank{#5}} and test {\ifblank{#6}}}{}{\par
+    \ifblank{#5}{}{Supervisor: #5\ifblank{#6}{}{; }}\ifblank{#6}{}{#6 hours/week}}%
+  \ifblank{#7}{}{\par #7}}
+\providecommand{\consultingentry}[7]{\my@externalwork{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+\providecommand{\clinicalworkentry}[7]{\my@externalwork{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+
 %%%%%%%%%% PERSONAL AWARDS %%%%%%%%%%
 % #1 = years  #2 = title  #3 = Organization
 % #4 = the optional Date column as mm/yyyy or mm/dd/yyyy (e.g. 09/2023; several joined by commas); else empty
