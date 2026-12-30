@@ -113,6 +113,51 @@
 \NewExpandableDocumentCommand{\position}{+O{} +m +m +m}{\entry*[#2]%
   \setpositionoptions{#1}\textbf{#3}\ifblank{#4}{}{\par #4}}
 
+%%%%%%%%%% MEMBERSHIPS, CERTIFICATIONS AND LICENSURE %%%%%%%%%%
+% PersonalData/Memberships.tex, Certifications.tex and Licensure.tex hold only the entries,
+% newest first: each membership, certification or license, followed by its periods.
+%   \membership{Description}{Organization}
+%   \certification{Description}{Organization}
+%   \licensure{Description}{Organization}
+%     \period{Start Date}{End Date}{Commentary}
+%   e.g. \membership{Member}{American Physical Therapy Association}
+%          \period{2003}{present}{}
+%        \certification{Board Certified Clinical Specialist}{American Board of Physical Therapy Specialties}
+%          \period{06/2010}{06/2020}{}
+%          \period{06/2020}{present}{Recertified}
+% Any field may be empty ({}).  An empty End Date prints only the Start Date (a single date);
+% write "present" for one that is still current.
+% The templates put the entries under their own heading (\makerubricbody), so the files have
+% no rubric of their own; a file with no \period lines leaves its section out (\IfEntries below).
+% Default look: each period as [Start -- End]  Description, Organization (bold), with its
+% Commentary on the next line; a membership with several periods is listed once per period.
+% \membership, \certification and \licensure print nothing themselves: they only record the
+% Description and Organization (in \my@credential and \my@credentialorg), between table rows,
+% like CurVe's \subrubric does.  To change the look, redefine \period, e.g. in a format style.
+% Like \institution and \position these are expandable commands; a redefinition of \period
+% must be one too (\RenewExpandableDocumentCommand).
+\def\my@credential{}\def\my@credentialorg{}
+\NewExpandableDocumentCommand{\my@setcredential}{+m +m}{%
+  \@nextentry\noalign{\gdef\@nextentry{}\gdef\my@credential{#1}\gdef\my@credentialorg{#2}}}
+\NewExpandableDocumentCommand{\membership}{+m +m}{\my@setcredential{#1}{#2}}
+\NewExpandableDocumentCommand{\certification}{+m +m}{\my@setcredential{#1}{#2}}
+\NewExpandableDocumentCommand{\licensure}{+m +m}{\my@setcredential{#1}{#2}}
+% \IfEntries{<file without .tex>}{<yes>}{<no>}: <yes> if the file exists and has at least
+% one \period, else <no>, so the templates can leave out an empty section, e.g.
+%   \IfEntries{\biodir/Licensure}{\makerubricbody{Licensure}{\biodir/Licensure}}{}
+\newif\ifmy@hasentries
+\newcommand{\my@probeperiod}[3]{\global\my@hasentriestrue}
+\newcommand{\my@probeentry}[2]{}
+\newcommand{\IfEntries}[3]{\IfFileExists{#1.tex}{\begingroup\global\my@hasentriesfalse
+  \let\period\my@probeperiod\let\membership\my@probeentry
+  \let\certification\my@probeentry\let\licensure\my@probeentry
+  \input{#1.tex}\endgroup\ifmy@hasentries #2\else #3\fi}{#3}}
+% Start -- End, or only one of them if the other is empty
+\newcommand{\my@daterange}[2]{\ifblank{#1}{#2}{#1\ifblank{#2}{}{ -- #2}}}
+\NewExpandableDocumentCommand{\period}{+m +m +m}{\entry*[\my@daterange{#1}{#2}]%
+  \textbf{\my@credential\ifboolexpr{test {\ifdefempty{\my@credential}} or test {\ifdefempty{\my@credentialorg}}}{}{, }\my@credentialorg}%
+  \ifblank{#3}{}{\par #3}}
+
 %%%%%%%%%% SERVICE AND PROFESSIONAL DEVELOPMENT %%%%%%%%%%
 % Used inside a rubric (\makerubricbody), so each must start a CurVe \entry.
 % #1 = years (e.g. 2002-2006,2025-2026)  #2 = description

@@ -120,6 +120,15 @@
   \ifdefempty{\my@employer}{}{\par \my@employer}%
   \ifdefempty{\my@employeraddress}{}{\par \my@employeraddress}\ifblank{#2}{}{\par #2}}
 
+% Memberships, Certifications, Licensure (PersonalData/Memberships.tex etc.,
+% \membership{Description}{Organization} followed by \period{Start Date}{End Date}{Commentary}):
+% CAPTE lists each one with its organization and duration, one item per line.  Each period
+% repeats its Description and Organization (recorded by \membership etc. in EntryFormats.sty).
+\RenewExpandableDocumentCommand{\period}{+m +m +m}{\entry*[]%
+  \my@credential\ifdefempty{\my@credentialorg}{}{\par \my@credentialorg}%
+  \ifboolexpr{test {\ifblank{#1}} and test {\ifblank{#2}}}{}{\par \my@daterange{#1}{#2}}%
+  \ifblank{#3}{}{\par #3}}
+
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
 \renewcommand{\makerubrichead}[1]{%
 \stepcounter{BookmarkCounter}%

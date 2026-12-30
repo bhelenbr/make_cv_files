@@ -47,6 +47,11 @@
 % employment
 \makerubricbody{Employment History}{\biodir/Employment}
 
+% licensure, certifications and memberships (left out when the file has no entries)
+\IfEntries{\biodir/Licensure}{\makerubricbody{Licensure}{\biodir/Licensure}}{}
+\IfEntries{\biodir/Certifications}{\makerubricbody{Certifications}{\biodir/Certifications}}{}
+\IfEntries{\biodir/Memberships}{\makerubricbody{Professional Memberships}{\biodir/Memberships}}{}
+
 \includeCheck{Admin}{
 \makerubrichead{Administrative Accomplishments}
 \input{Admin.tex}

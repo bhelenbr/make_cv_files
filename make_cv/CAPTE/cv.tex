@@ -10,14 +10,14 @@
 % Where each CAPTE section comes from:
 %   Name, Institution ............................ PersonalData/ContactInfo.tex (CAPTE/ContactInfo.tex can override)
 %   Education .................................... PersonalData/Education.tex (layout in CAPTE.sty)
-%   Licensure Information ........................ PersonalData/Licensure.capte.tex
-%   Certifications ............................... PersonalData/Certifications.capte.tex
+%   Licensure Information ........................ PersonalData/Licensure.tex (layout in CAPTE.sty)
+%   Certifications ............................... PersonalData/Certifications.tex (layout in CAPTE.sty)
 %   Employment and Positions Held ................ PersonalData/Employment.tex (layout in CAPTE.sty)
 %   Peer Reviewed Publications ................... scholarship.bib (journal, refereed, book keywords)
 %   Peer Reviewed Presentations .................. scholarship.bib (conference, invited keywords)
 %   Funded/In Review Grant Activity .............. grants file (and proposals file if proposals = true in make_cv.cfg)
 %   Current/Active Research Activity ............. PersonalData/Research.capte.tex
-%   Membership in Organizations .................. PersonalData/Memberships.capte.tex
+%   Membership in Organizations .................. PersonalData/Memberships.tex (layout in CAPTE.sty)
 %   Consultative and Advisory Positions Held ..... service data, Type = Professional (Tables_cv/Service_Professional.tex)
 %   Community Service ............................ service data, every Type except Professional, University, School, Department (Service-types.tex lists them)
 %   Services to the University/College/School .... service data, Type = University, School, Department
@@ -61,12 +61,13 @@
 % Education entries are in PersonalData/Education.tex; CAPTE.sty sets how they look
 \makerubricbody{\underline{Education}}{\biodir/Education}
 
-\IfFileExists{Licensure.tex}{
-\makerubric{Licensure}
+% Licensure and certification entries are in PersonalData/Licensure.tex and Certifications.tex
+\IfEntries{\biodir/Licensure}{
+\makerubricbody{\underline{Licensure Information}}{\biodir/Licensure}
 }{}
 
-\IfFileExists{Certifications.tex}{
-\makerubric{Certifications}
+\IfEntries{\biodir/Certifications}{
+\makerubricbody{\underline{Certifications}}{\biodir/Certifications}
 }{}
 
 % Employment entries are in PersonalData/Employment.tex; CAPTE.sty sets how they look
@@ -113,8 +114,9 @@
 \makerubric{Research}
 }{}
 
-\IfFileExists{Memberships.tex}{
-\makerubric{Memberships}
+% Membership entries are in PersonalData/Memberships.tex
+\IfEntries{\biodir/Memberships}{
+\makerubricbody{\underline{Membership in Scientific/Professional Organizations}}{\biodir/Memberships}
 }{}
 
 % Service is written one file per Type (servicegroups = separate in make_cv.cfg),
