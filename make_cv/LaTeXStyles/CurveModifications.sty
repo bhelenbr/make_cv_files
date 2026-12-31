@@ -203,51 +203,32 @@
 % Some commands to print bibliography by type (not used)
 \defbibheading{subbibliography}{\vskip\subrubricbeforespace{\@subrubricfont\hspace{3pt}#1}\par}
 
-% Avoid the problem of the heading get moved to the next page and doubling up with the continued heading
-% From https://tex.stackexchange.com/questions/148043/how-to-generate-a-section-continued-heading-after-page-break?noredirect=1&lq=1
-% This doesn't really work correctly, but it's better than nothing....
-% Longtable is  doing something smarter, but more complicated than I had time to figure out
-\newif\if@bibpage %Conditional to see if we are on the page where a bibliography has been started
-\newif\if@bibhead@pagebreak %Conditional to check if a adding header will cause a pagebreak
-\newdimen\neededheight
-\newdimen\pt@saved
+% Headers on continued pages of a bibliography ("Journal Articles (continued)")
+% The heading leaves a mark with its title, and the end of the bibliography leaves an
+% empty mark.  When a page is shipped out, its last mark (\botmarks) says whether a
+% bibliography runs on to the next page, so no guessing about page breaks is needed.
+% The continued heading is put at the top of the next page from inside the output
+% routine (\aftergroup), ahead of the entry that was carried over.
+\newmarks\bibcont@marks
+\def\bibcont@heading#1{%
+  \if@twocolumn
+    \@topnewpage[\@subrubricfont\hspace{3pt}#1\@continuedname\par]%
+  \else
+    \@subrubricfont\hspace{3pt}#1\@continuedname\par
+  \fi
+  \@afterheading}
+\def\bibcont@insert{\expandafter\bibcont@heading\expandafter{\bibcont@title}}
+\AddToHook{shipout/before}[bibcont]{%
+  \expandafter\gdef\expandafter\bibcont@title\expandafter{\botmarks\bibcont@marks}%
+  \ifx\bibcont@title\@empty\else\aftergroup\bibcont@insert\fi}
 % Modification to bibtex to allow headers on continued pages
 \defbibheading{contbibnumbered}{%
- \neededheight=15\baselineskip % I just played with this factor until it seemed to work ok
- \pt@saved=\the\pagetotal% store the current pagetotal value
- \advance\pt@saved by \neededheight
- \ifdim\pt@saved>\pagegoal% the tabular will cause a pagebreak
-    \global\@bibhead@pagebreaktrue
-  \fi
- \@bibpagetrue
- %\message{neededheight =\the\neededheight\space ptsaved=\the\pt@saved \space pagegoal=\the\pagegoal \space \if@bibhead@pagebreak{TRUE}\else{FALSE}\fi}
- \needspace{4\baselineskip}
- \stepcounter{BookmarkCounter}%
- \pdfbookmark[0]{#1}{note\theBookmarkCounter} %
- \vskip\subrubricbeforespace{\@subrubricfont\hspace{3pt}#1}%
-  \gdef\@cont@heading{%
-    \if@twocolumn
-        \@topnewpage[\@subrubricfont\hspace{3pt}#1\@continuedname\par]%
-      \else
-      	\@subrubricfont\hspace{3pt}#1\@continuedname\par%
-      \fi
-      \@afterheading
-  }
-  \AddToHook{shipout/before}[myhook]{%
-    \if@bibpage
-      \if@bibhead@pagebreak\else\aftergroup\@cont@heading\fi
-    \else
-     \aftergroup\@cont@heading
-    \fi
-  \global\@bibpagefalse
-  \global\@bibhead@pagebreakfalse}
-  }
-
-% Cleanup to removed header when bibliography is done
-\def\blx@endbibliography{%
-  \csuse{blx@endenv@\blx@theenv}%
-  \RemoveFromHook {shipout/before} [myhook]
-  \blx@noitem
-  \endgroup
-  \blx@bibnote\blx@thepostnote
-  \endgroup}
+  \needspace{4\baselineskip}%
+  \stepcounter{BookmarkCounter}%
+  \pdfbookmark[0]{#1}{note\theBookmarkCounter}%
+  \vskip\subrubricbeforespace{\@subrubricfont\hspace{3pt}#1}%
+  \marks\bibcont@marks{\unexpanded{#1}}}
+% End of a bibliography: an empty mark.  Placed before the list ends, so it sits right
+% after the last entry (no page break can come between them).
+\pretocmd{\blx@endbibliography}{\marks\bibcont@marks{}}{}
+  {\PackageWarningNoLine{CurveModifications}{Could not patch biblatex for continued headings}}
