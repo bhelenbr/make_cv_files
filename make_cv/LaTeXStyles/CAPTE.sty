@@ -122,12 +122,31 @@
 
 % Memberships, Certifications, Licensure (PersonalData/Memberships.tex etc.,
 % \membership{Description}{Organization} followed by \period{Start Date}{End Date}{Commentary}):
-% CAPTE lists each one with its organization and duration, one item per line.  Each period
-% repeats its Description and Organization (recorded by \membership etc. in EntryFormats.sty).
-\RenewExpandableDocumentCommand{\period}{+m +m +m}{\entry*[]%
+% CAPTE lists each one with its organization and duration, one item per line.
+% A certification or membership prints once (Description, then Organization), with each of
+% its periods listed below it, in the same entry, as "Commentary: Start -- End".
+% For licensure each period repeats its Description and Organization.
+% \my@ifgrouped{<grouped>}{<one entry per period>}: which kind the current entry is
+% (\@firstoftwo or \@secondoftwo, so \period stays expandable)
+\let\my@ifgrouped\@secondoftwo
+\NewExpandableDocumentCommand{\my@groupedcredential}{+m +m}{%
+  \@nextentry\noalign{\gdef\@nextentry{}\global\let\my@ifgrouped\@firstoftwo
+    \gdef\my@credential{#1}\gdef\my@credentialorg{#2}}%
+  \entry*[]#1\ifboolexpr{test {\ifblank{#1}} or test {\ifblank{#2}}}{}{\par}#2}
+\RenewExpandableDocumentCommand{\certification}{+m +m}{\my@groupedcredential{#1}{#2}}
+\RenewExpandableDocumentCommand{\membership}{+m +m}{\my@groupedcredential{#1}{#2}}
+\RenewExpandableDocumentCommand{\licensure}{+m +m}{%
+  \@nextentry\noalign{\gdef\@nextentry{}\global\let\my@ifgrouped\@secondoftwo
+    \gdef\my@credential{#1}\gdef\my@credentialorg{#2}}}
+\RenewExpandableDocumentCommand{\period}{+m +m +m}{%
+  \my@ifgrouped{%
+    \ifboolexpr{test {\ifblank{#1}} and test {\ifblank{#2}} and test {\ifblank{#3}}}{}{%
+      \par\ifblank{#3}{}{#3\ifboolexpr{test {\ifblank{#1}} and test {\ifblank{#2}}}{}{: }}%
+      \my@daterange{#1}{#2}}}{%
+  \entry*[]%
   \my@credential\ifdefempty{\my@credentialorg}{}{\par \my@credentialorg}%
   \ifboolexpr{test {\ifblank{#1}} and test {\ifblank{#2}}}{}{\par \my@daterange{#1}{#2}}%
-  \ifblank{#3}{}{\par #3}}
+  \ifblank{#3}{}{\par #3}}}
 
 % Head for sections that are not rubric environments (e.g. bibliographies, itemized tables)
 \renewcommand{\makerubrichead}[1]{%
